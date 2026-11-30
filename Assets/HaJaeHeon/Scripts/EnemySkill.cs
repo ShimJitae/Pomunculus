@@ -26,6 +26,7 @@ public class EnemySkill : MonoBehaviour
     private float hitAcceptStartTime; // 이 시각 전의 판정 이벤트는 이전 공격 모션의 잔여 이벤트로 보고 무시
     private readonly Dictionary<GameObject, List<GameObject>> spawnPools = new();   // 프리팹별 소환 인스턴스 (꺼진 것을 재사용)
     private AudioManager.SoundHandle telegraphSoundHandle; // 재생중인 예고음 (공격 취소 시 정지용)
+    private bool isWaitingThrowLanding; // 투척형이 날아가는 중 (착지할 때 예고 표시를 끈다)
 
     private Enemy enemy;
     private NavMeshAgent agent;
@@ -118,7 +119,8 @@ public class EnemySkill : MonoBehaviour
         if (isAttackActive)
             SetAttackActive(false);
 
-        if (attackIndicator != null)
+        // 이미 던진 투척형은 몬스터 상태와 상관없이 떨어지므로, 착지 전까지 예고 표시를 남긴다
+        if (attackIndicator != null && !isWaitingThrowLanding)
             attackIndicator.Hide();
 
         // 취소된 공격의 예고음 정지 (이미 끝났거나 다른 소리가 슬롯을 쓰면 audioManager가 무시
@@ -142,6 +144,8 @@ public class EnemySkill : MonoBehaviour
 
     private void ShowTelegraph()
     {
+        isWaitingThrowLanding = false;  // 새 예고가 표시를 가져간다 (이전 투척형 착지가 새 표시를 끄지 않도록)
+
         //PlayPatternSound(CurrentAttackPattern.TelegraphSound, transform.position); // 기 모으는 몬스터 위치에서 소리 재생
         telegraphSoundHandle = PlayPatternSound(CurrentAttackPattern.TelegraphSound, transform.position); //  기 모으는 몬스터 위치에서 소리 재생ㅇ
 
@@ -208,18 +212,65 @@ public class EnemySkill : MonoBehaviour
         }
     }
 
+    // 패턴의 스킬 파티클 프리팹에 붙은 투사체 (없으면 null)
+    private static EnemyProjectile GetProjectilePrefab(EnemyPatternDataSO attackPattern)
+    {
+        if (attackPattern == null || attackPattern.SkillParticle == null)
+            return null;
+
+        return attackPattern.SkillParticle.GetComponentInChildren<EnemyProjectile>(true);
+    }
+
     // 스킬 파티클 소환: 범위 중심에 패턴별 위치·회전 보정을 더함 (보정은 공격 방향 기준)
-    private void SpawnSkillParticle()
+    // 투사체 패턴이면 꺼낸 투사체에 패턴 SO 값을 넘겨 발사한다. 투척형은 몬스터 위치에서 출발
+    private void SpawnSkillParticle(float damagePercent, EnemyProjectile projectilePrefab)
     {
         EnemyPatternDataSO attackPattern = CurrentAttackPattern;
+        bool isThrow = projectilePrefab != null && projectilePrefab.MoveType == ProjectileMoveType.Throw;
 
-        Vector3 spawnPosition = GetAttackAreaCenter() + AttackRotation * attackPattern.SkillParticleOffset;
+        Vector3 spawnBasePosition = isThrow ? transform.position : GetAttackAreaCenter();
+        Vector3 spawnPosition = spawnBasePosition + AttackRotation * attackPattern.SkillParticleOffset;
         Quaternion spawnRotation = AttackRotation * Quaternion.Euler(attackPattern.SkillParticleRotation);
-        Vector3 spawnScale = attackPattern.ScaleSkillParticleWithArea
+
+        // 투사체는 범위 크기에 맞춰 늘리지 않는다 (사거리·반경은 발사 값으로 처리)
+        bool useAreaScale = attackPattern.ScaleSkillParticleWithArea && projectilePrefab == null;
+        Vector3 spawnScale = useAreaScale
             ? GetAttackAreaScale()
             : attackPattern.SkillParticle.transform.localScale;
 
-        SkillParticlePool.Instance.Spawn(attackPattern.SkillParticle, spawnPosition, spawnRotation, spawnScale);
+        GameObject particleInstance = SkillParticlePool.Instance.Spawn(attackPattern.SkillParticle, spawnPosition, spawnRotation, spawnScale);
+
+        if (projectilePrefab == null)
+            return;
+
+        EnemyProjectile projectile = particleInstance.GetComponentInChildren<EnemyProjectile>();
+        if (projectile == null)
+            return;
+
+        AttackAreaData area = attackPattern.AttackArea;
+        int damage = Mathf.RoundToInt(attackPattern.GetDamageValue() * damagePercent / 100f);
+
+        if (isThrow)
+        {
+            isWaitingThrowLanding = true;
+            projectile.LaunchThrow(enemy, damage, GetAttackAreaCenter(), area.radius, HideThrowIndicator);
+        }
+        else
+        {
+            projectile.LaunchStraight(enemy, damage, area.length, area.width * 0.5f);
+        }
+    }
+
+    // 투척형 착지 알림: 그 사이 다음 예고가 시작되지 않았을 때만 표시를 끈다
+    private void HideThrowIndicator()
+    {
+        if (!isWaitingThrowLanding)
+            return;
+
+        isWaitingThrowLanding = false;
+
+        if (attackIndicator != null)
+            attackIndicator.Hide();
     }
 
     public void SpawnHitParticle(EnemyPatternDataSO attackPattern, Vector3 hitPosition)
@@ -242,11 +293,16 @@ public class EnemySkill : MonoBehaviour
         // 예고 중에 들어온 이벤트 = 기절로 멈췄다가 다시 재생된 이전 공격 모션의 것 → 표시·판정 모두 건드리지 않음
         // 예고 종료와 같은 프레임에 들어온 이벤트는 받아들인다
         const float hitAcceptTolerance = 0.1f;
+
         if (Time.time < hitAcceptStartTime - hitAcceptTolerance)
             return;
 
+        EnemyProjectile projectilePrefab = GetProjectilePrefab(CurrentAttackPattern);
+        bool isThrow = projectilePrefab != null && projectilePrefab.MoveType == ProjectileMoveType.Throw;
+
         // Animator는 모든 클라이언트에서 재생되므로, 표시 숨김은 판정 권한과 상관없이 모두 처리
-        if (attackIndicator != null)
+        // 투척형은 착지할 때 끈다 (HideThrowIndicator)
+        if (attackIndicator != null && !isThrow)
             attackIndicator.Hide();
 
         // 공격음이 있을 때만 예고음을 끊고 공격음으로 넘어감(다단히트는 첫 타격에서만 정지됨)
@@ -260,10 +316,14 @@ public class EnemySkill : MonoBehaviour
 
         // 연출 처리 이후 > 방 안에서는 마스터만 공격 판정을 진행한다.
         if (CurrentAttackPattern != null && CurrentAttackPattern.SkillParticle != null)
-            SpawnSkillParticle();
+            SpawnSkillParticle(damagePercent, projectilePrefab);
 
+        // 타격·직선형은 공격 범위 위치, 투척형은 던지는 몬스터 위치에서 소리 재생
         if (CurrentAttackPattern != null)
-            PlayPatternSound(CurrentAttackPattern.AttackSound, GetAttackAreaCenter()); // 타격,투사체는 공격 범위 위치에서 소리 재생
+        {
+            Vector3 attackSoundPosition = isThrow ? transform.position : GetAttackAreaCenter();
+            PlayPatternSound(CurrentAttackPattern.AttackSound, attackSoundPosition);
+        }
 
         if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient || !isAttackActive)
             return;
@@ -276,6 +336,10 @@ public class EnemySkill : MonoBehaviour
             // 이번 스킬을 끝냈으므로 다음 스킬을 사용할 대상을 지금 가장 가까운 플레이어로 정한다
             enemy.RetargetToNearest();
         }
+
+        // 투사체 패턴은 투사체가 직접 판정하므로 범위 판정(패링 포함)을 하지 않는다
+        if (projectilePrefab != null)
+            return;
 
         if (!enemy.CanDoAttack || CurrentAttackPattern == null)
             return;
