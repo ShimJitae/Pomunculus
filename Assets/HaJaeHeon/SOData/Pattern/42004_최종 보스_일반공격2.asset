@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2622a819b824cf64292e2f07625f2fa7, type: 3}
   m_Name: "42004_\uCD5C\uC885 \uBCF4\uC2A4_\uC77C\uBC18\uACF5\uACA92"
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatternDataSO
-  patternId: 47031
+  patternId: 47032
   monsterName: "\uCD5C\uC885 \uBCF4\uC2A4"
   monsterId: 42004
   patternName: "\uCD5C\uC885 \uBCF4\uC2A4_\uC77C\uBC18\uACF5\uACA92"
   skillEffect: 0
-  telegraph: 0.5
+  telegraph: 0.1
   value: 10
-  recovery: 0.5
+  recovery: 0.1
   interval: 3
   patternWeight: 1
-  animatorTrigger: 0
+  animatorTrigger: 1
   useRange: 20
   attackArea:
     shape: 1
@@ -32,7 +32,7 @@ MonoBehaviour:
     width: 0
     length: 0
     offset: {x: 0, y: 0, z: 0}
-  skillParticle: {fileID: 1315955090824492400, guid: ae9887d2530072845a134475c3a640cc, type: 3}
+  skillParticle: {fileID: 1315955090824492400, guid: 81cc4edf93342464e8ebd184da795a0c, type: 3}
   hitParticle: {fileID: 1334071670866236, guid: 2d5a82f7b756bd747995a97c85ffb8c4, type: 3}
   skillParticleOffset: {x: 0, y: 0, z: 0}
   skillParticleRotation: {x: 0, y: 0, z: 0}
