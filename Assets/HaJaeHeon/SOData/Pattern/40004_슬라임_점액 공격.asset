@@ -16,6 +16,7 @@ MonoBehaviour:
   monsterName: "\uC2AC\uB77C\uC784"
   monsterId: 40004
   patternName: "\uC2AC\uB77C\uC784_\uC810\uC561 \uACF5\uACA9"
+  skillEffect: 0
   telegraph: 0.7
   value: 9
   recovery: 1.5
@@ -32,7 +33,7 @@ MonoBehaviour:
     length: 0
     offset: {x: 0, y: 0, z: 0}
   skillParticle: {fileID: 1132465174880224, guid: 0ae9b77db88b6ec4989f8cff064bfca8, type: 3}
-  hitParticle: {fileID: 0}
+  hitParticle: {fileID: 1334071670866236, guid: 2d5a82f7b756bd747995a97c85ffb8c4, type: 3}
   skillParticleOffset: {x: 0, y: 0, z: 0}
   skillParticleRotation: {x: 0, y: 0, z: 0}
   scaleSkillParticleWithArea: 1
@@ -40,3 +41,4 @@ MonoBehaviour:
   attackSound: {fileID: 11400000, guid: 19e1095163774ee449bddb706b85821f, type: 2}
   note: "\uACF5\uACA9 \uC2DC \uD50C\uB808\uC774\uC5B4\uC5D0\uAC8C \uC810\uC561 \uC0C1\uD0DC\uB97C
     \uBD80\uC5EC"
+  canBeParried: 0
