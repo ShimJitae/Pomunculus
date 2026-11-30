@@ -43,6 +43,8 @@ namespace Pomunculus.Items
         [SerializeField] private Button nextButton;
 
         private const int RowsPerPage = 4;
+        private const int EmptyBottleId = 10001;    // 빈 병: 제작하지 않는 기본 투척물
+        private const int WaterBottleId = 10015;    // 물 병: 제작 실패 시에만 지급
         private int currentPage;
         private RecipeJournal journal;   // 내 플레이어의 발견 레시피 목록. LocalPlayerUIBinder가 연결
 
@@ -77,7 +79,7 @@ namespace Pomunculus.Items
         public void Refresh()
         {
             List<PotionData> recipes = potionDatabase.Potions
-                .Where(potion => potion != null && potion.Id != 10001)
+                .Where(potion => potion != null && potion.Id != EmptyBottleId && potion.Id != WaterBottleId)
                 .OrderBy(potion => potion.Id)
                 .ToList();
 

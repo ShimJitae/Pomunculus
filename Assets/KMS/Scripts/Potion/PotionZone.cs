@@ -1,10 +1,11 @@
 // 바닥에 깔려 일정 시간 동안 범위 안 대상에게 주기적으로 효과를 준다
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PotionZone : MonoBehaviour
 {
-    private readonly Collider[] hitBuffer = new Collider[16];
+    private readonly Collider[] hitBuffer = new Collider[64];
     private readonly HashSet<IDamageable> zoneTargets = new HashSet<IDamageable>();
 
     private IReadOnlyList<PotionEffect> tickEffects;
@@ -33,9 +34,13 @@ public class PotionZone : MonoBehaviour
         this.thrower = thrower;
         this.hitLayers = hitLayers;
         nextTickTime = Time.time;   // 깔리자마자 1회
-        Destroy(gameObject, duration);
+        PotionFadeOut fadeOut = PotionFadeOut.Schedule(gameObject, duration);   // 바로 지우지 않고 서서히 사라지게
+        fadeOut.OnFadeStarted += StopTicking;
         DrawRangeCircle();
     }
+
+    // 사라지기 시작하면 효과 주기를 멈춘다 (판정은 원래 지속시간에 끝난다)
+    private void StopTicking() => tickEffects = null;
 
     /// <summary>
     /// 지연 폭발로 쓴다. 범위 원을 바로 그려 경고로 보여 주고, delay 뒤 한 번만 효과를 준 뒤
@@ -64,16 +69,27 @@ public class PotionZone : MonoBehaviour
         if (isBurst) Burst();
     }
 
-    // 지연 폭발이 터진 뒤 이펙트를 남기고 장판을 없앤다
+    // 지연 폭발이 터진 뒤 이펙트를 남기고, 후처리가 끝나면 장판을 없앤다
     private void Burst()
     {
+        IReadOnlyList<PotionEffect> burstEffects = tickEffects;
         tickEffects = null;
         if (burstEffectPrefab != null)
         {
             GameObject effect = Instantiate(burstEffectPrefab, transform.position, Quaternion.identity);
             Destroy(effect, burstEffectLifetime);
         }
-        Destroy(gameObject);
+        StartCoroutine(FinishBurstRoutine(burstEffects));
+    }
+
+    // 폭발로 떨어진 드롭 아이템이 물리 검사에 잡히도록 한 프레임 기다린 뒤 후처리하고, 경고 원을 서서히 지운다
+    private IEnumerator FinishBurstRoutine(IReadOnlyList<PotionEffect> burstEffects)
+    {
+        yield return null;
+        PotionImpactContext context = new PotionImpactContext(transform.position, thrower, hitLayers);
+        foreach (PotionEffect effect in burstEffects)
+            effect?.OnBurstApplied(context);
+        PotionFadeOut.Schedule(gameObject, 0f);
     }
 
     // 범위 안 대상을 모아 결정권이 있는 대상에게만 효과를 준다
@@ -94,11 +110,7 @@ public class PotionZone : MonoBehaviour
 
             PotionTargetFlags relation = PotionTargeting.GetRelation(entity, thrower);
             PotionHitContext context = new PotionHitContext(entity, target, transform.position, thrower);
-            foreach (PotionEffect effect in tickEffects)
-            {
-                if (effect != null && effect.CanAffect(relation))
-                    effect.Apply(context);
-            }
+            PotionEffect.ApplyAll(tickEffects, relation, context);
         }
     }
 

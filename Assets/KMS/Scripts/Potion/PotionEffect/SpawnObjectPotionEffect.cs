@@ -32,7 +32,7 @@ public class SpawnObjectPotionEffect : SpawnPotionEffect
             foreach (IPotionSpawned receiver in spawned.GetComponentsInChildren<IPotionSpawned>(true))
                 receiver.OnSpawnedByPotion(context);
 
-            if (lifetime > 0f) UnityEngine.Object.Destroy(spawned, lifetime);
+            if (lifetime > 0f) PotionFadeOut.Schedule(spawned, lifetime);   // 바로 지우지 않고 서서히 사라지게
         }
     }
 

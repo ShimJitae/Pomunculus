@@ -220,7 +220,7 @@ namespace Pomunculus.Items
                 return material.Prefab;
             PotionData potion = PotionDatabase.Instance.Find(itemId);
             if (potion != null)
-                return potion.PickupPrefab.gameObject;
+                return potion.PickupPrefab != null ? potion.PickupPrefab.gameObject : null;
             return null;
         }
     }

@@ -27,11 +27,13 @@ MonoBehaviour:
     \uB54C\uB9C8\uB2E4 1\uC911\uCCA9\uC744 \uC18C\uBAA8\uD569\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: 7e8202afd2ca2c945b12feea000443c8, type: 3}
   PhysicsElement: 1
-  FireElement: 1
-  ColdElement: 1
-  WindElement: 1
+  FireElement: 3
+  ColdElement: 6
+  WindElement: 2
   pickupPrefab: {fileID: 3321244018119135130, guid: dc4630791208caa2e8fbc708e65cbf7e, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: 3084af7b58d1238acd1804df1842b3ef, type: 3}
+  impactEffectPrefab: {fileID: 2293345294595095109, guid: e3281a33495f42e4c9985fe5bd20c63c, type: 3}
+  impactEffectLifetime: 2
   effects:
   - rid: 3760827200000000018
   - rid: 3760827200000000019
