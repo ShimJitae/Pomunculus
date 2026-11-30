@@ -11,7 +11,6 @@ namespace Pomunculus.Items
         [SerializeField] private Key recipeBookKey = Key.R;
         [Header("제작창")]
         [SerializeField] private GameObject craftingUI;
-        [SerializeField] private Key craftingKey = Key.C;
 
         [Header("인벤토리")]
         [SerializeField] private GameObject inventoryUI;
@@ -50,12 +49,6 @@ namespace Pomunculus.Items
                 keyboard[recipeBookKey].wasPressedThisFrame)
             {
                 ToggleRecipeBook();
-            }
-
-            if (craftingKey != Key.None &&
-                keyboard[craftingKey].wasPressedThisFrame)
-            {
-                ToggleCraftingUI();
             }
 
             if (inventoryKey != Key.None &&
