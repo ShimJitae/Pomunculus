@@ -48,10 +48,10 @@ public class PlayerInputReader : MonoBehaviour
     private InputAction worldMapAction;
     private InputAction[] potionSlotActions;              // 1/2/3 키. 인덱스 = 슬롯 번호
 
+#if UNITY_EDITOR
     private InputActionMap debugMap;
     private InputAction debugGiveMaterialsAction;         // F1. 빌드에서도 동작
     private InputAction debugGivePotionsAction;           // F2. 빌드에서도 동작
-#if UNITY_EDITOR
     private InputAction debugDamageAction;
 #endif
 
@@ -88,13 +88,17 @@ public class PlayerInputReader : MonoBehaviour
     void OnEnable()
     {
         playerMap.Enable();
+#if UNITY_EDITOR
         debugMap.Enable();
+#endif
     }
 
     void OnDisable()
     {
         playerMap.Disable();
+#if UNITY_EDITOR
         debugMap.Disable();
+#endif
     }
 
     // 복제한 입력 에셋을 정리한다
