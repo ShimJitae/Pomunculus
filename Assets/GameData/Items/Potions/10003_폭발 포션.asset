@@ -22,26 +22,28 @@ MonoBehaviour:
     \uC8FC\uBA70, \uC774\uD6C4 {burnInterval}\uCD08\uB9C8\uB2E4 \uC911\uCCA9\uB2F9
     {burnDamage}\uC758 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: db6500815c092d848b58dc0a9e677cb4, type: 3}
-  PhysicsElement: 2
-  FireElement: 2
+  PhysicsElement: 3
+  FireElement: 3
   ColdElement: 0
   WindElement: 0
   pickupPrefab: {fileID: 3321244018119135130, guid: 7926048c9119fa0df661c9dd43565ab5, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: 9403cead03620182d570cc1b910697ba, type: 3}
+  impactEffectPrefab: {fileID: 6219864600528047734, guid: a650fb69364a09c4f8edab253c898213, type: 3}
+  impactEffectLifetime: 2
   effects:
-  - rid: 3760827132846276722
-  - rid: 3760827132846276723
+  - rid: 3760827426074525957
+  - rid: 3760827426074525958
   references:
     version: 2
     RefIds:
-    - rid: 3760827132846276722
-      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
-      data:
-        affectedTargets: -1
-        amount: 20
-    - rid: 3760827132846276723
+    - rid: 3760827426074525957
       type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: -1
         statusType: 1
-        stackCount: 3
+        stackCount: 1
+    - rid: 3760827426074525958
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        amount: 35
