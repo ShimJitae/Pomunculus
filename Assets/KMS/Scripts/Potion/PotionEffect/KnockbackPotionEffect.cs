@@ -14,11 +14,13 @@ public class KnockbackPotionEffect : PotionEffect
     [Min(0.05f)][SerializeField] private float duration = 0.25f;
     [Header("픽업 아이템")]
     [SerializeField] private bool affectPickups = true;
+    [Tooltip("지연 폭발 안에서 쓸 때, 터진 뒤 폭발 중심 주변 픽업도 옮긴다 (채집으로 새로 떨어진 아이템 포함). affectPickups도 켜야 한다")]
+    [SerializeField] private bool affectPickupsAfterBurst;
     [SerializeField] private float pickupRadius = 2f;
     [SerializeField] private LayerMask pickupLayers;          // 픽업이 있는 레이어
     [SerializeField] private LayerMask groundLayers = 1 << 6;
 
-    private readonly Collider[] pickupBuffer = new Collider[32];
+    private readonly Collider[] pickupBuffer = new Collider[64];
 
     // 기준점(착탄 지점 또는 장판 중심)에서 대상을 밀어내거나 끌어당긴다
     public override void Apply(in PotionHitContext context)
@@ -55,6 +57,12 @@ public class KnockbackPotionEffect : PotionEffect
             Vector3 destination = pickup.transform.position + GetDisplacement(pickup.transform.position, context.ImpactPoint);
             pickup.SendDisplace(SnapToGround(destination), duration);
         }
+    }
+
+    // 지연 폭발이 터진 뒤 폭발 중심 주변 픽업을 밀거나 끌어당긴다 (옵션을 켠 경우만)
+    public override void OnBurstApplied(in PotionImpactContext context)
+    {
+        if (affectPickupsAfterBurst) OnImpact(context);
     }
 
     // 기준점에서 밀어내거나(양수) 끌어당기는(음수) 이동량. 끌어당길 때는 기준점을 넘지 않는다

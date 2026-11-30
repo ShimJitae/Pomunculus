@@ -35,6 +35,14 @@ namespace Pomunculus.Items
         [Tooltip("던질 때 생성할 프리팹. 비우면 빈 병")]
         [SerializeField] private ThrownProjectile projectilePrefab;
 
+        [Tooltip("착탄 시 생성할 이펙트. 비우면 투척물 프리팹의 이펙트를 쓴다 (포션마다 색·크기를 다르게 할 때)")]
+        [SerializeField] private GameObject impactEffectPrefab;
+        public GameObject ImpactEffectPrefab => impactEffectPrefab;
+
+        [Tooltip("착탄 이펙트를 지우기까지 걸리는 시간(초). 0이면 투척물 프리팹의 값을 쓴다")]
+        [Min(0f)][SerializeField] private float impactEffectLifetime;
+        public float ImpactEffectLifetime => impactEffectLifetime;
+
         [Tooltip("착탄 시 대상에게 순서대로 적용할 효과")]
         [SerializeReference] private List<PotionEffect> effects = new List<PotionEffect>();
 

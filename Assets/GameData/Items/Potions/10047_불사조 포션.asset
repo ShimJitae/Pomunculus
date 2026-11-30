@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10047_\uBD88\uC0AC\uC870 \uD3EC\uC158"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10047
+  ItemName: "\uBD88\uC0AC\uC870 \uD3EC\uC158"
+  Description: "\uC790\uC2E0\uACFC \uC544\uAD70\uC744 \uD06C\uAC8C \uD68C\uBCF5\uD558\uACE0
+    \uC7A0\uC2DC \uBB34\uC801\uC73C\uB85C \uB9CC\uB4E6."
+  Details: "\uC790\uC2E0\uACFC \uC544\uAD70\uC758 \uCCB4\uB825\uC744 {healAmount}\uB9CC\uD07C
+    \uD68C\uBCF5\uD558\uACE0 2\uCD08 \uB3D9\uC548 \uBB34\uC801 \uC0C1\uD0DC\uB85C
+    \uB9CC\uB4ED\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: b6765550efe9c77469b723bad343a9e3, type: 3}
+  PhysicsElement: 0
+  FireElement: 7
+  ColdElement: 0
+  WindElement: 2
+  pickupPrefab: {fileID: 3321244018119135130, guid: bac1e6093f1bddf4d97b7e0d39fb9c2a, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: 4377fe18fcf9242fa6c1d9899c3b356e, type: 3}
+  impactEffectPrefab: {fileID: 6662227683953950600, guid: 098f4f2aeaeb9e24cb3b221ea22df881, type: 3}
+  impactEffectLifetime: 3
+  effects:
+  - rid: 3760827426074525951
+  - rid: 3760827426074525952
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525951
+      type: {class: HealPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        amount: 50
+    - rid: 3760827426074525952
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        statusType: 24
+        stackCount: 1

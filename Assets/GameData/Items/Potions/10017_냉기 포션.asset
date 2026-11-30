@@ -19,7 +19,10 @@ MonoBehaviour:
   Details: "\uBA85\uC911 \uC2DC {damage}\uC758 \uD53C\uD574\uB97C \uC8FC\uACE0, {chillDuration}\uCD08
     \uB3D9\uC548 \uB0C9\uAE30 {chillStacks}\uC911\uCCA9\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4.\n\uB0C9\uAE30
     1\uC911\uCCA9\uB9C8\uB2E4 \uB300\uC0C1\uC758 \uC774\uB3D9\uC18D\uB3C4\uAC00 {chillSlow}%
-    \uAC10\uC18C\uD569\uB2C8\uB2E4."
+    \uAC10\uC18C\uD569\uB2C8\uB2E4.\n\uCC29\uD0C4 \uC9C0\uC810\uC5D0 \uBC18\uACBD
+    {zoneRadius}m \uB0C9\uAE30\uAC00 4\uCD08 \uB3D9\uC548 \uB0A8\uC544, 1\uCD08\uB9C8\uB2E4
+    \uC548\uC758 \uC801\uC5D0\uAC8C \uB0C9\uAE30 1\uC911\uCCA9\uACFC {zoneDamage}\uC758
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: 1656461d8aa720246a7c6150624be5c1, type: 3}
   PhysicsElement: 0
   FireElement: 0
@@ -27,20 +30,49 @@ MonoBehaviour:
   WindElement: 0
   pickupPrefab: {fileID: 3321244018119135130, guid: b04e9864c87f7b883c10b6b45f432279, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: 4f9823961c1dc037f2b4c8116670d37a, type: 3}
+  impactEffectPrefab: {fileID: 6890336163504162260, guid: e600575d1e68c634f8a924a0afbd69fd, type: 3}
+  impactEffectLifetime: 2
   effects:
-  - rid: 3760827200000000008
-  - rid: 3760827200000000009
+  - rid: 3760827426074525970
+  - rid: 3760827426074525971
+  - rid: 3760827426074525972
   references:
     version: 2
     RefIds:
-    - rid: 3760827200000000008
-      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
-      data:
-        affectedTargets: -1
-        amount: 15
-    - rid: 3760827200000000009
+    - rid: 3760827426074525970
       type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: -1
         statusType: 2
         stackCount: 3
+    - rid: 3760827426074525971
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        amount: 20
+    - rid: 3760827426074525972
+      type: {class: ZonePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        zonePrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
+        radius: 4
+        duration: 4
+        tickInterval: 1
+        zoneEffectPrefab: {fileID: 9042989739454324026, guid: 36958a537277240408e1680534707fee, type: 3}
+        tickEffects:
+        - rid: 3760827426074525973
+        - rid: 3760827426074525974
+    - rid: 3760827426074525973
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 2
+        stackCount: 1
+    - rid: 3760827426074525974
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 5

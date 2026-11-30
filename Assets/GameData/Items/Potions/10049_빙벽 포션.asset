@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10049_\uBE59\uBCBD \uD3EC\uC158"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10049
+  ItemName: "\uBE59\uBCBD \uD3EC\uC158"
+  Description: "\uCC29\uD0C4 \uC9C0\uC810\uC744 \uC5BC\uC74C\uBCBD\uC73C\uB85C \uB458\uB7EC\uC308."
+  Details: "\uBA85\uC911\uD55C \uC801\uC5D0\uAC8C {damage}\uC758 \uD53C\uD574\uB97C
+    \uC90D\uB2C8\uB2E4.\n\uCC29\uD0C4 \uC9C0\uC810 \uB458\uB808 \uBC18\uACBD 3m\uC5D0
+    \uC5BC\uC74C\uBCBD 6\uAC1C\uB97C 8\uCD08 \uB3D9\uC548 \uC138\uC6C1\uB2C8\uB2E4.\n\uBC18\uACBD
+    {zoneRadius}m \uC548\uC758 \uC801\uC740 1\uCD08\uB9C8\uB2E4 \uB0C9\uAE30 1\uC911\uCCA9\uACFC
+    {zoneDamage}\uC758 \uD53C\uD574\uB97C \uBC1B\uC2B5\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: 232eb8941a2a02f408bfe49747c15949, type: 3}
+  PhysicsElement: 3
+  FireElement: 0
+  ColdElement: 7
+  WindElement: 0
+  pickupPrefab: {fileID: 3321244018119135130, guid: 19b7b8b76314498408c90d8b070a9226, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: ba987d0e6e1a79ed02abd97e193b8c77, type: 3}
+  impactEffectPrefab: {fileID: 7886700137037877471, guid: 3673c539c11ca624e83a172e9c1a3788, type: 3}
+  impactEffectLifetime: 2
+  effects:
+  - rid: 3760827426074525921
+  - rid: 3760827426074525922
+  - rid: 3760827426074525923
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525921
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 30
+    - rid: 3760827426074525922
+      type: {class: SpawnObjectPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        prefab: {fileID: 2924970409775886603, guid: d9d983d32b6e54e43912f958c87c808f, type: 3}
+        count: 6
+        spreadRadius: 3
+        lifetime: 8
+        alignToThrowDirection: 0
+    - rid: 3760827426074525923
+      type: {class: ZonePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        zonePrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
+        radius: 4
+        duration: 8
+        tickInterval: 1
+        zoneEffectPrefab: {fileID: 9042989739454324026, guid: 36958a537277240408e1680534707fee, type: 3}
+        tickEffects:
+        - rid: 3760827426074525924
+        - rid: 3760827426074525925
+    - rid: 3760827426074525924
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 2
+        stackCount: 1
+    - rid: 3760827426074525925
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 5
