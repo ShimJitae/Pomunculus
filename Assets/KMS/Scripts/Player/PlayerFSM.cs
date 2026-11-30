@@ -189,12 +189,13 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
     {
 #if UNITY_EDITOR
         if (Input.IsDebugDamagePressed()) TakeDamage(10, transform.position + transform.forward);
-#endif
+
         if (itemGiver != null)
         {
             if (Input.IsDebugGiveMaterialsPressed()) itemGiver.GiveAllMaterials();
             if (Input.IsDebugGivePotionsPressed()) itemGiver.GiveAllPotion();
         }
+#endif
     }
 
 
