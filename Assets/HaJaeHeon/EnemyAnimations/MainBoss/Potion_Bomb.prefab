@@ -43,14 +43,14 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1315955090824492400}
   serializedVersion: 8
-  lengthInSec: 5
+  lengthInSec: 2.5
   simulationSpeed: 1
-  stopAction: 0
+  stopAction: 1
   cullingMode: 0
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 1
+  looping: 0
   prewarm: 0
   playOnAwake: 1
   useUnscaledTime: 0
@@ -4848,7 +4848,6 @@ GameObject:
   m_Component:
   - component: {fileID: 602193385834212538}
   - component: {fileID: 6075215855018402388}
-  - component: {fileID: 7366489324961796004}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -4884,7 +4883,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e402c71c286aecb4fa837001d76e8142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  moveType: 0
+  moveType: 1
   localMoveAxis: {x: 0, y: 0, z: 1}
   moveSpeed: 25
   throwDuration: 0.6
@@ -4900,27 +4899,6 @@ MonoBehaviour:
   projectileEffect: {fileID: 0}
   impactEffect: {fileID: 562190482577768650}
   extraClearEffects: []
---- !u!135 &7366489324961796004
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5932158664264970563}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.15
-  m_Center: {x: 0, y: 0.075, z: 0}
 --- !u!1001 &2672362485135547061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4971,15 +4949,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6073648020039432304, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.x
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -6073648020039432304, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.y
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -6073648020039432304, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.z
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -6073648020039432304, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -4987,15 +4965,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -4011280145228746178, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.x
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -4011280145228746178, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.y
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -4011280145228746178, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.z
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -4011280145228746178, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -5003,15 +4981,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 275281768855943031, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.x
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 275281768855943031, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.y
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 275281768855943031, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_LocalScale.z
-      value: 40
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 275281768855943031, guid: 23ea8f4404bf0b14c91ce0ca2b792967, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -5158,6 +5136,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3856456733332875272, guid: 7c7970f71a6bcf94a97f2bb1e715bb02, type: 3}
       propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5486405538485764772, guid: 7c7970f71a6bcf94a97f2bb1e715bb02, type: 3}
+      propertyPath: stopAction
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5486405538485764772, guid: 7c7970f71a6bcf94a97f2bb1e715bb02, type: 3}
