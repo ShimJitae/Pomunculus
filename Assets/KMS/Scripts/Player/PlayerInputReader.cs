@@ -76,11 +76,10 @@ public class PlayerInputReader : MonoBehaviour
         {
             potionSlotActions[i] = playerMap.FindAction("PotionSlot" + (i + 1), throwIfNotFound: true);
         }
-
+#if UNITY_EDITOR
         debugMap = controls.FindActionMap("Debug", throwIfNotFound: true);
         debugGiveMaterialsAction = debugMap.FindAction("DebugGiveMaterials", throwIfNotFound: true);
         debugGivePotionsAction = debugMap.FindAction("DebugGivePotions", throwIfNotFound: true);
-#if UNITY_EDITOR
         debugDamageAction = debugMap.FindAction("DebugDamage", throwIfNotFound: true);
 #endif
     }
@@ -204,14 +203,13 @@ public class PlayerInputReader : MonoBehaviour
 
     // 지도 키(Tab)를 이번 프레임에 눌렀는지
     public bool IsWorldMapPressed() => worldMapAction.WasPressedThisFrame();
-
+#if UNITY_EDITOR
     // 디버그 재료 추가 키(F1)를 이번 프레임에 눌렀는지. 빌드에서도 동작
     public bool IsDebugGiveMaterialsPressed() => debugGiveMaterialsAction.WasPressedThisFrame();
 
     // 디버그 포션 추가 키(F2)를 이번 프레임에 눌렀는지. 빌드에서도 동작
     public bool IsDebugGivePotionsPressed() => debugGivePotionsAction.WasPressedThisFrame();
 
-#if UNITY_EDITOR
     // 디버그 피격 키(H)를 이번 프레임에 눌렀는지
     public bool IsDebugDamagePressed() => debugDamageAction.WasPressedThisFrame();
 #endif
