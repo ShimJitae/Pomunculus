@@ -10,7 +10,7 @@ public class NetworkPrefabPool : IPunPrefabPool
 
     public NetworkPrefabPool(NetworkPrefabCatalog catalog)
     {
-        m_prefabs = catalog.Entries.ToDictionary(x => x.name);
+        m_prefabs = catalog.Entries.Where(x => x != null).ToDictionary(x => x.name);
     }
 
     public GameObject Instantiate(string prefabId, Vector3 position, Quaternion rotation)

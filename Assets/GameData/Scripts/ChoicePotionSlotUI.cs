@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,6 +11,7 @@ namespace Pomunculus.Items
     {
         [SerializeField] private Button button;
         [SerializeField] private Image icon;
+        [SerializeField] private TMP_Text nameLabel;
 
         private PotionData potion;
         private Action<PotionData> onSelected;
@@ -28,6 +30,9 @@ namespace Pomunculus.Items
             potion = data;
             onSelected = selected;
             tooltip = itemTooltip;
+
+            if (nameLabel != null)
+                nameLabel.text = potion.ItemName;
 
             icon.sprite = potion.Icon;
             icon.preserveAspect = true;
