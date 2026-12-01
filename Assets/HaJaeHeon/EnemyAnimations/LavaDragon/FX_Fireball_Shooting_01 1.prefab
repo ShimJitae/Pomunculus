@@ -18761,20 +18761,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e402c71c286aecb4fa837001d76e8142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  moveType: 0
   localMoveAxis: {x: 0, y: 0, z: 1}
   moveSpeed: 15
-  maxDistance: 8
-  hitRadius: 1
-  damage: 8
+  throwDuration: 0.6
+  throwHeight: 2
   hitLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 2184
   blockLayers:
     serializedVersion: 2
     m_Bits: 64
+  throwTouchRadius: 0.5
   projectileVisual: {fileID: 0}
-  projectileEffect: {fileID: 0}
-  impactEffect: {fileID: 0}
+  projectileEffect: {fileID: 198695468871771774}
+  impactEffect: {fileID: 198470882161409126}
+  extraClearEffects:
+  - {fileID: 198470882161409126}
 --- !u!1 &1570772479813826
 GameObject:
   m_ObjectHideFlags: 0

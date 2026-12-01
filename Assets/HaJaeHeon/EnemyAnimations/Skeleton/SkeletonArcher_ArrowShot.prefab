@@ -52,7 +52,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 0
   prewarm: 0
-  playOnAwake: 0
+  playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -4883,17 +4883,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e402c71c286aecb4fa837001d76e8142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  moveType: 0
   localMoveAxis: {x: 0, y: 0, z: 1}
   moveSpeed: 25
-  maxDistance: 7.6
-  hitRadius: 0.5
-  damage: 11
+  throwDuration: 0.6
+  throwHeight: 2
   hitLayers:
     serializedVersion: 2
-    m_Bits: 392
+    m_Bits: 2184
   blockLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
+  throwTouchRadius: 0.5
   projectileVisual: {fileID: 5244844121703472564}
   projectileEffect: {fileID: 0}
   impactEffect: {fileID: 8608739292285666909}
@@ -4974,7 +4975,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 414968764651228119, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 414968764651228119, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: InitialModule.maxNumParticles
@@ -5022,7 +5023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4026665142206687700, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4026665142206687700, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: InitialModule.maxNumParticles
@@ -5030,7 +5031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5862403451102149462, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6130567110401474471, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: m_Name
@@ -5038,35 +5039,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8463691503878869830, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463691503993214964, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463691504402978266, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463691504704056502, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463691505142963012, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463691505589832486, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463691505611291441, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8621472650977618303, guid: 2346e2e78b606f24198dc68919370a40, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

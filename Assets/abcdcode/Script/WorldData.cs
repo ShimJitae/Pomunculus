@@ -26,6 +26,7 @@ public class WorldData
     public Dictionary<RegionType, RegionSpawnRecord> RegionGathers{get;set;} = new();
     public Dictionary<RegionType, RegionSpawnRecord> RegionMobs{get;set;} = new();
     public Dictionary<RegionType, RegionSpawnRecord> RegionBosses{get;set;} = new();
+    public FinalBossRecord FinalBoss{get;set;} = new(); // 결계 -> 최종보스 진행 기록
 
     public void SavePlayer(string uid, IWorldObj player)
     {
@@ -88,11 +89,26 @@ public class RegionSpawnRecord
 }
 public class SpawnPointRecord
 {
-    public string PrefabId{get;set;}
+    public int PrefabHash{get;set;} = NetworkPrefabCatalog.NoHash; // NetworkPrefabCatalog.GetHashId(이름). 고른 프리팹이 없으면 NoHash
     public int ObjectId{get;set;} = -1; // 나와 있는 오브젝트 ID. 없으면 -1
     public bool Consumed{get;set;} // 이미 채집/처치되어 사라짐. 재소환 주기가 지나기 전까지 비어 있다
     public int ConsumedDay{get;set;} // 사라진 날. Consumed일 때만 의미 있음
     public SaveData State{get;set;} // 디스폰할 때 보관한 상태. 다시 소환할 때 적용
+}
+
+// 최종보스 진행 단계. 결계와 최종보스는 일반 소환 규칙(디스폰/재소환)을 따르지 않고 이 기록대로만 관리한다
+public enum FinalBossStage
+{
+    None = 0,     // 아직 결계를 소환하지 않음
+    Barrier = 1,  // 결계가 서 있음
+    Boss = 2,     // 결계가 풀리고 최종보스가 나와 있음
+    Defeated = 3, // 최종보스 처치
+}
+// 결계/최종보스는 디스폰하지 않으므로 월드 엔티티로 같이 저장되고, 불러오면 같은 ID로 다시 생성된다
+public class FinalBossRecord
+{
+    public FinalBossStage Stage{get;set;}
+    public int ObjectId{get;set;} = -1; // 지금 나와 있는 결계 또는 최종보스 ID. 없으면 -1
 }
 
 // 입장한 플레이어에게 보내는 현재 월드 상태. 플레이어별 저장 정보(WorldData.Players)는 보내지 않는다
@@ -114,7 +130,12 @@ public class WorldSnapshot
         inner.Write(Entities.Count);
         foreach(var e in Entities) e.Write(inner, compressState: false); // 바깥에서 한 번에 압축하므로 개별 압축 안 함
         inner.Save();
+        int rawLength = inner.GetData().Length;
+        int before = p.WrittenLength;
         p.WriteBlock(inner.GetData(), compress: true);
+        int blockLength = p.WrittenLength - before; // 블록 헤더(플래그 1 + 길이 4) 포함
+        Debug.Log($"[WorldSnapshot] 엔티티 {Entities.Count}개 | 압축 전 {rawLength:N0}B | 압축 후 {blockLength:N0}B " +
+                  $"({(rawLength > 0 ? blockLength * 100f / rawLength : 0f):F1}%) | 스냅샷 전체 {p.WrittenLength:N0}B");
     }
     public static WorldSnapshot Read(PacketData p)
     {
@@ -130,7 +151,7 @@ public class WorldSnapshot
 public class WorldObjSaveData
 {
     public int ID{get;set;} // IdManager 발급 id
-    public string PrefabId{get;set;} // NetworkPrefabCatalog 이름
+    public int PrefabHash{get;set;} // NetworkPrefabCatalog.GetHashId(PrefabId). 세이브/통신 용량을 줄이기 위해 문자열 대신 저장
     public SerialVector3 Position{get;set;}
     public SerialVector3 Rotation{get;set;} // eulerAngles
     public SaveData State{get;set;} // Entity가 ISavable.SaveData로 채운 상태
@@ -143,7 +164,7 @@ public class WorldObjSaveData
         return new()
         {
             ID = obj.ID,
-            PrefabId = obj.PrefabId,
+            PrefabHash = NetworkPrefabCatalog.GetHashId(obj.PrefabId),
             Position = t.position,
             Rotation = t.eulerAngles,
             State = state
@@ -156,7 +177,7 @@ public class WorldObjSaveData
     public void Write(PacketData p, bool compressState = true)
     {
         p.Write(ID);
-        p.Write(PrefabId);
+        p.Write(PrefabHash);
         p.Write(Position.ToVector3());
         p.Write(Rotation.ToVector3());
         p.WriteSaveData(State, compressState);
@@ -164,7 +185,7 @@ public class WorldObjSaveData
     public static WorldObjSaveData Read(PacketData p) => new()
     {
         ID = p,
-        PrefabId = p,
+        PrefabHash = p,
         Position = p.ReadVector3(),
         Rotation = p.ReadVector3(),
         State = p.ReadSaveData()

@@ -465,9 +465,6 @@ PrefabInstance:
       addedObject: {fileID: 7792248187517395002}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5817456889939787549}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 5546669532597847604}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}
       insertIndex: -1
@@ -486,10 +483,10 @@ PrefabInstance:
       addedObject: {fileID: 6395502337418687732}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -2829640441345976765}
+      addedObject: {fileID: 8209130685197056867}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8209130685197056867}
+      addedObject: {fileID: 7093958329175445669}
   m_SourcePrefab: {fileID: 100100000, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}
 --- !u!4 &3732879745415184430 stripped
 Transform:
@@ -558,7 +555,6 @@ MonoBehaviour:
   GroundLayer:
     serializedVersion: 2
     m_Bits: 64
-  MoveMarker: {fileID: 0}
   InputBufferTime: 0.15
 --- !u!114 &1399261892888549604
 MonoBehaviour:
@@ -590,7 +586,7 @@ MonoBehaviour:
   throwHorizontalSpeed: 6
   minFlightTime: 0.1
   flightSpeedMultiplier: 1.5
-  attackDamage: 10
+  attackDamage: 3
   hitLayers:
     serializedVersion: 2
     m_Bits: 2184
@@ -728,7 +724,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.Inventory
   slots: []
   dropScatterRadius: 0.7
-  dropHeight: 0.5
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  dropStartHeight: 1
+  dropDistance: 1.3
+  dropArcHeight: 1
+  dropFlightDuration: 0.45
+  dropperPickupDelay: 2
+  dropSound: {fileID: 0}
 --- !u!114 &9132846027103135592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -760,19 +764,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   scanInterval: 0.1
---- !u!114 &5817456889939787549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4072954961796356756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3edd9e4d61c8f114bb64399953c48778, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocalPlayerHUD
-  hudPrefab: {fileID: -218180276998670255, guid: d8ff4cc8f8924ae449b0f94718bfba0b, type: 3}
 --- !u!114 &5546669532597847604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -870,14 +861,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   defaultFade: 0.08
   speedDampTime: 0.1
---- !u!81 &-2829640441345976765
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4072954961796356756}
-  m_Enabled: 1
 --- !u!114 &8209130685197056867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -898,6 +881,103 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 65
   circleHeightOffset: 0.05
+--- !u!82 &7093958329175445669
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4072954961796356756}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -3927623908766064136, guid: 6058d7a2104c32a4e8818dffa6b02dac, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!137 &5388229385665870493 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: -107605695281816232, guid: f4f75312eb965614dab993c80e2de8f6, type: 3}

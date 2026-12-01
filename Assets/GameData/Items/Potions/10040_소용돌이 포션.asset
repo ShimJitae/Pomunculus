@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10040_\uC18C\uC6A9\uB3CC\uC774 \uD3EC\uC158"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10040
+  ItemName: "\uC18C\uC6A9\uB3CC\uC774 \uD3EC\uC158"
+  Description: "\uC18C\uC6A9\uB3CC\uC774\uAC00 \uC801\uC744 \uACC4\uC18D \uB04C\uC5B4\uB2F9\uAE40."
+  Details: "\uCC29\uD0C4 \uC9C0\uC810\uC5D0 \uBC18\uACBD {zoneRadius}m \uC18C\uC6A9\uB3CC\uC774\uAC00
+    5\uCD08 \uB3D9\uC548 \uB0A8\uC544, 0.5\uCD08\uB9C8\uB2E4 \uC548\uC758 \uC801\uC744
+    \uC911\uC2EC\uC73C\uB85C 1.5m \uB04C\uC5B4\uB2F9\uAE30\uACE0 {zoneDamage}\uC758
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: 40586d52b1b8ef845a12fdc06c571cfa, type: 3}
+  PhysicsElement: -2
+  FireElement: 0
+  ColdElement: -2
+  WindElement: 5
+  pickupPrefab: {fileID: 3321244018119135130, guid: e50051bf23c577a45a661b3489d26cd4, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: 6cf6cc54d19d6543b98880f584b1f149, type: 3}
+  impactEffectPrefab: {fileID: 971092229165151343, guid: 0dae582d5ced68c46802e5d8a8e91564, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: c46fe26df399a604ea0019a4258a5ef2, type: 2}
+  effects:
+  - rid: 3760827426074525932
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525932
+      type: {class: ZonePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        zonePrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
+        radius: 4
+        duration: 5
+        tickInterval: 0.5
+        zoneEffectPrefab: {fileID: 7558687055946111768, guid: 50c827f715e95214095b18d4bfe28747, type: 3}
+        zoneLoopSound: {fileID: 0}
+        tickEffects:
+        - rid: 3760827426074525933
+        - rid: 3760827426074525934
+    - rid: 3760827426074525933
+      type: {class: KnockbackPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        distance: -1.5
+        duration: 0.25
+        affectPickups: 0
+        affectPickupsAfterBurst: 0
+        pickupRadius: 2
+        pickupLayers:
+          serializedVersion: 2
+          m_Bits: 768
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+    - rid: 3760827426074525934
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 5

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10041_\uD48D\uB144 \uD3EC\uC158"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10041
+  ItemName: "\uD48D\uB144 \uD3EC\uC158"
+  Description: "\uC8FC\uBCC0 \uCC44\uC9D1\uBB3C\uC744 \uD55C\uAEBC\uBC88\uC5D0 \uCC44\uC9D1\uD558\uACE0
+    \uC7AC\uB8CC\uB97C 3\uBC30\uB85C \uC5BB\uC74C."
+  Details: "\uCC29\uD0C4 0.5\uCD08 \uB4A4 \uBC18\uACBD 4m \uC548\uC758 \uCC44\uC9D1\uBB3C\uC744
+    \uBC14\uB85C \uCC44\uC9D1\uD558\uACE0, \uB5A8\uC5B4\uC9C0\uB294 \uC7AC\uB8CC\uB97C
+    3\uBC30\uB85C \uC5BB\uC2B5\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: 8aebc950c6e01f54fa8fb2c43c73c631, type: 3}
+  PhysicsElement: 4
+  FireElement: 2
+  ColdElement: 2
+  WindElement: 0
+  pickupPrefab: {fileID: 3321244018119135130, guid: d5cf9250da9b6d5419761e3df42302fe, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: 622ca5184412a1af9fb71b4957ce88fe, type: 3}
+  impactEffectPrefab: {fileID: 2797288795728360790, guid: 479334d7f9cff0444af78da1c6f80a6c, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 4294bc5c3f4566946b2f86bfa4a24ec0, type: 2}
+  effects:
+  - rid: 3760827426074525980
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525980
+      type: {class: DelayedBurstPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        markerPrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
+        radius: 4
+        delay: 0.5
+        burstEffectPrefab: {fileID: 4985210211624052752, guid: 54958c0b0d133d945ad85147b7abe24b, type: 3}
+        burstEffectLifetime: 3
+        burstSound: {fileID: 11400000, guid: f5398bfab9a3e6b4886e7c279e3b100a, type: 2}
+        burstEffects:
+        - rid: 3760827426074525981
+    - rid: 3760827426074525981
+      type: {class: GatherBoostPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 8
+        yieldMultiplier: 3
+        harvestInstantly: 1

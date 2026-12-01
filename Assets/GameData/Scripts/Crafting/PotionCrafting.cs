@@ -44,12 +44,18 @@ namespace Pomunculus.Items
         [SerializeField] private Sprite unknownIcon;
         [Header("아이템 툴팁")]
         [SerializeField] private ItemTooltipUI tooltip;
-        [Header("제작 기록")]
-        [SerializeField] private PotionCraftHistory craftHistory;
+        private PotionCraftHistory craftHistory;   // 내 플레이어의 제조 기록. LocalPlayerUIBinder가 연결
         [Header("재료 부족 알림")]
         [SerializeField] private GameObject message;
         private int hoveredMaterialIndex = -1;
         private bool isResultHovered;
+        [Header("제작 사운드")]
+        [SerializeField] private AudioSO craftingCloseSound;
+        [SerializeField] private AudioSO craftingSound;
+
+        // 내 플레이어의 제조 기록을 연결한다
+        public void BindCraftHistory(PotionCraftHistory history) => craftHistory = history;
+
         private void OnEnable()
         {
             RefreshUI();
@@ -77,7 +83,6 @@ namespace Pomunculus.Items
 
             RefreshUI();
         }
-
         public void Craft()
         {
             if (inventory == null || insertedMaterialCount <= 0)
@@ -113,7 +118,10 @@ namespace Pomunculus.Items
                 recipeBook.DiscoverPotion(resultPotion.Id);
 
             AddPreviousMaterials();
+            inventory.AddItem(resultPotion.Id, ResultAmount);
 
+            if (craftingSound != null && AudioManager.Instance != null)
+                AudioManager.Instance.PlaySound(craftingSound);
             Debug.Log($"제작 결과: {resultPotion.ItemName} × {ResultAmount}", this);
         }
 
@@ -313,6 +321,14 @@ namespace Pomunculus.Items
         {
             HideInsertedMaterialTooltip();
             HideResultTooltip();
+
+            if (Application.isPlaying &&
+                !gameObject.activeInHierarchy &&
+                craftingCloseSound != null &&
+                AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySound(craftingCloseSound);
+            }
         }
         public void ShowResultTooltip()
         {

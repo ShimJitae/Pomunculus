@@ -1,4 +1,3 @@
-using MoreMountains.Feedbacks;
 using Pomunculus.Items;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,13 +10,16 @@ public class ThrownProjectile : MonoBehaviour
     private const PotionTargetFlags FallbackDamageTargets = PotionTargetFlags.Enemy | PotionTargetFlags.Gatherable;
 
     [Tooltip("착탄 지점 주변 피해 반경. 0이면 직접 맞은 대상에게만 피해")]
-    public float ImpactRadius = 1.5f;
+    public float ImpactRadius = 2f;
     public float MaxLifeTime = 5f;
     [Tooltip("착탄 지점에 생성할 이펙트")]
     [SerializeField] private GameObject impactEffectPrefab;
 
     [Tooltip("생성한 착탄 이펙트 유지시간")]
     [SerializeField] private float impactEffectLifeTime = 1f;
+
+    [Tooltip("포션에 착탄 소리가 없을 때 낼 소리 (빈 병 등)")]
+    [SerializeField] private AudioSO impactSound;
 
     private Rigidbody rb;
     private int fallbackDamage;          // 효과가 없는 포션(빈 병)의 기본 피해
@@ -122,12 +124,20 @@ public class ThrownProjectile : MonoBehaviour
         foreach (IDamageable damageable in hitTargets)
             ApplyEffects(damageable, point);
 
-        // 착탄 이펙트 생성 후 재생이 끝날 시간에 맞춰 삭제 (기존 그대로)
-        if (impactEffectPrefab != null)
+        // 착탄 이펙트 생성 후 재생이 끝날 시간에 맞춰 삭제
+        // 포션에 전용 착탄 이펙트가 있으면 그것을, 없으면 투척물 프리팹의 이펙트를 쓴다
+        GameObject effectPrefab = potion != null && potion.ImpactEffectPrefab != null ? potion.ImpactEffectPrefab : impactEffectPrefab;
+        if (effectPrefab != null)
         {
-            GameObject impactEffect = Instantiate(impactEffectPrefab, point, Quaternion.identity);
-            Destroy(impactEffect, impactEffectLifeTime);
+            GameObject impactEffect = Instantiate(effectPrefab, point, Quaternion.identity);
+            float lifetime = potion != null && potion.ImpactEffectLifetime > 0f ? potion.ImpactEffectLifetime : impactEffectLifeTime;
+            Destroy(impactEffect, lifetime);
         }
+
+        // 착탄 지점에서 소리를 낸다 (모든 화면에서 각자 재생). 포션에 소리가 없으면 투척물 프리팹의 소리를 쓴다
+        AudioSO sound = potion != null && potion.ImpactSound != null ? potion.ImpactSound : impactSound;
+        if (sound != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySound(sound, point);
 
         //MMF_Player fb = FindAnyObjectByType<MMF_Player>();
         //fb.PlayFeedbacks();
@@ -166,7 +176,7 @@ public class ThrownProjectile : MonoBehaviour
         }
     }
 
-    // 대상과의 관계에 맞는 효과만 순서대로 적용한다. 효과가 없으면 적과 채집물에게 기본 피해
+    // 대상과의 관계에 맞는 효과만 적용한다 (피해는 마지막). 효과가 없으면 적과 채집물에게 기본 피해
     void ApplyEffects(IDamageable damageable, Vector3 point)
     {
         Entity entity = damageable as Entity;
@@ -181,11 +191,7 @@ public class ThrownProjectile : MonoBehaviour
         }
 
         PotionHitContext context = new PotionHitContext(entity, damageable, point, thrower);
-        foreach (PotionEffect effect in potion.Effects)
-        {
-            if (effect != null && effect.CanAffect(relation))
-                effect.Apply(context);
-        }
+        PotionEffect.ApplyAll(potion.Effects, relation, context);
     }
 
     bool IsInHitLayer(GameObject go) => (hitLayers.value & (1 << go.layer)) != 0;

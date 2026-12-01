@@ -42,6 +42,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
     public Inventory Inventory { get; private set; }
     public PotionLoadout Loadout { get; } = new PotionLoadout();
     public RecipeJournal Recipes { get; } = new RecipeJournal();
+    public PotionCraftHistory CraftHistory { get; } = new PotionCraftHistory();
     public PlayerAnimator Animator { get; private set; }
     public PlayerActionGate Actions { get; private set; }
 
@@ -70,6 +71,8 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
     public event Action OnRevived;
     public event Action OnRespawnRequested;
     public event Action<int, int> OnItemGranted;   // 방장이 확정한 아이템 지급 (itemId, amount). 내 플레이어에서만 발생
+    public event Action<int> OnDamaged;            // 실제로 깎인 HP. 내 플레이어에서만 발생
+    public event Action<int> OnHit;                // 공격·투사체로 깎인 HP. 상태이상 피해는 제외
 
     //public void RequestRespawn()
     //{
@@ -102,6 +105,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         Inventory.Changed += SendInventorySync;
         Loadout.OnEquipChanged += HandleLoadoutEquipChanged;
         Recipes.OnChanged += SendRecipeSync;
+        CraftHistory.OnChanged += SendCraftHistorySync;
 
         startPos = transform.position;
 
@@ -177,8 +181,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
             worldMapUI = FindAnyObjectByType<WorldMapUI>(FindObjectsInactive.Include);
         if (worldMapUI == null) return;
 
-        if (worldMapUI.IsOpen) worldMapUI.Close();
-        else worldMapUI.Open();
+        worldMapUI.Toggle();
     }
 
     // 테스트용 키: H = 10 피해(에디터 전용), F1 = 모든 재료 50개, F2 = 모든 포션 50개
@@ -186,12 +189,13 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
     {
 #if UNITY_EDITOR
         if (Input.IsDebugDamagePressed()) TakeDamage(10, transform.position + transform.forward);
-#endif
+
         if (itemGiver != null)
         {
             if (Input.IsDebugGiveMaterialsPressed()) itemGiver.GiveAllMaterials();
             if (Input.IsDebugGivePotionsPressed()) itemGiver.GiveAllPotion();
         }
+#endif
     }
 
 
@@ -210,6 +214,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         {
             SendHpSync();
             Stats.NotifyHpChanged();
+            OnDamaged?.Invoke(hpBefore - CurrentHp);
         }
     }
 
@@ -221,6 +226,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
 
         int hpBefore = CurrentHp;
         TakeDamage(damage);
+        if (CurrentHp < hpBefore) OnHit?.Invoke(hpBefore - CurrentHp);
         if (CurrentHp < hpBefore && !CheckDie())
         {
             LastHitSourcePosition = sourcePosition;
@@ -268,6 +274,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
     {
         CurrentHp = so.GetMaxHp();
         isDie = false;
+        ClearStatusEffectsLocal();
         Stats.RestoreAll();
         Stats.ClearShield();
         Input.ClearMoveCommand();
@@ -278,6 +285,25 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         SetState(PlayerStateType.Idle);
         SendHpSync();
         OnRevived?.Invoke();
+    }
+
+    /// <summary>
+    /// 살아 있는 내 플레이어를 destination으로 바로 옮긴다 (순간이동·귀환 포션).
+    /// 이전 이동 목표와 진행 중인 포션 넉백을 없애고, 다른 화면에는 WorldTransformSync가 위치를 전한다.
+    /// </summary>
+    public void Teleport(Vector3 destination)
+    {
+        if (!IsMine || IsDead) return;
+
+        Motor.StopMoving();
+        Input.ClearMoveCommand();
+        if (TryGetComponent(out PotionKnockbackMover knockback)) knockback.Stop();
+
+        Motor.SetAgentEnabled(false);
+        transform.position = destination;
+        Motor.SetAgentEnabled(true);   // 켤 때 새 위치로 Warp한다
+
+        if (CurrentStateType == PlayerStateType.Move) SetState(PlayerStateType.Idle);
     }
 
     #region 데이터
@@ -308,7 +334,8 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
             Item = Inventory.Slots,
             PotionSlotIds = Loadout.GetSlotIds(),
             SelectedPotionSlot = Loadout.SelectedIndex,
-            DiscoveredPotionIds = Recipes.GetDiscoveredIds()
+            DiscoveredPotionIds = Recipes.GetDiscoveredIds(),
+            CraftHistory = CraftHistory.GetRecords()
         };
 
         _data.SetData(state);
@@ -339,6 +366,9 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
 
             if (state.DiscoveredPotionIds != null)   // 레시피 기록이 없는 예전 세이브면 null
                 Recipes.Restore(state.DiscoveredPotionIds);
+
+            if (state.CraftHistory != null) 
+                CraftHistory.Restore(state.CraftHistory);
         }
         finally
         {
@@ -363,7 +393,9 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         SyncShield,
         SyncInventory,
         SyncRecipes,
-        RegisterStatusEffect = RpcRegisterStatusEffect, // Entity에서 정의한 하위 RPC enum과 겹치지 않는 공용 번호.
+        SyncCraftHistory,
+        RegisterStatusEffect = RpcRegisterStatusEffect // Entity에서 정의한 하위 RPC enum과 겹치지 않는 공용 번호.
+        
     }
 
     // 소유자가 확정한 HP를 다른 플레이어에게 전송
@@ -414,6 +446,29 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         foreach (int potionId in potionIds)
             packet.Write(potionId);
         this.SendRPC(packet, WorldRPCTarget.MasterClient);
+    }
+
+    private void SendCraftHistorySync()
+    {
+        if (!ShouldSyncToMaster || isLoadingState) return;
+        Dictionary<int, List<List<int>>> records = CraftHistory.GetRecords();
+        PacketData packet = new();
+        packet.Write((byte)PlayerRPCType.SyncCraftHistory);
+        packet.Write(records.Count);
+        foreach (var pair in records)
+        {
+            packet.Write(pair.Key);                             // 포션 ID
+            packet.Write(pair.Value.Count);                     // 이 포션의 조합 수
+            foreach (List<int> combination in pair.Value)
+            {
+                packet.Write(combination.Count);                // 조합의 재료 수
+                foreach (int materialId in combination)
+                    packet.Write(materialId);
+            }
+        }
+        this.SendRPC(packet, WorldRPCTarget.MasterClient);
+
+
     }
 
     // 장착이 바뀌면 전체 장착 상태를 다른 클라이언트에 보낸다
@@ -549,6 +604,26 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
                     recipeIds.Add(packet.ReadInt());
                 if (!IsMine) Recipes.Restore(recipeIds);
                 break;
+            case PlayerRPCType.SyncCraftHistory:
+                int potionKindCount = packet.ReadInt();
+                var craftRecords = new Dictionary<int, List<List<int>>>(potionKindCount);
+                for (int i = 0; i < potionKindCount; i++)
+                {
+                    int craftedPotionId = packet.ReadInt();
+                    int combinationCount = packet.ReadInt();
+                    var combinations = new List<List<int>>(combinationCount);
+                    for (int j = 0; j < combinationCount; j++)
+                    {
+                        int materialCount = packet.ReadInt();
+                        var materialIds = new List<int>(materialCount);
+                        for (int k = 0; k < materialCount; k++)
+                            materialIds.Add(packet.ReadInt());
+                        combinations.Add(materialIds);
+                    }
+                    craftRecords[craftedPotionId] = combinations;
+                }
+                if (!IsMine) CraftHistory.Restore(craftRecords);
+                break;
             case PlayerRPCType.RegisterStatusEffect:
                 ReceiveRegisterStatusEffect(packet);   // 소유자 여부와 상관없이 모두 적용
                 break;
@@ -573,7 +648,11 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         if (!wasDead && isDie)
             OnDied?.Invoke();
         else if (wasDead && !isDie)
+        {
+            ClearStatusEffectsLocal();
             OnRevived?.Invoke();
+        }
+            
     }
 
     private void ApplyShield(int shield) => Stats.ApplySyncedShield(shield);
@@ -584,6 +663,8 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         Stats.OnShieldChanged -= HandleShieldChanged;
         Loadout.OnEquipChanged -= HandleLoadoutEquipChanged;
         Recipes.OnChanged -= SendRecipeSync;
+        CraftHistory.OnChanged -= SendCraftHistorySync;
+
     }
 
     #endregion

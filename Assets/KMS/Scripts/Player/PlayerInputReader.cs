@@ -1,4 +1,5 @@
 using Pomunculus.Items;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -18,8 +19,6 @@ public class PlayerInputReader : MonoBehaviour
     public float HoldRepathInterval = 0.1f;   // 우클릭 홀드 시 목적지 갱신 간격
     public float NavSampleRadius = 2f;        // 클릭 지점을 NavMesh 위로 보정하는 범위
     public LayerMask GroundLayer;
-    [Tooltip("클릭 위치에 표시할 오브젝트")]
-    public GameObject MoveMarker;
     public float InputBufferTime = 0.15f;
 
     public bool HasPendingMove { get; private set; }     // 아직 처리되지 않은 우클릭 이동 명령
@@ -37,6 +36,8 @@ public class PlayerInputReader : MonoBehaviour
     private float nextHoldRepathAt = float.NegativeInfinity;
     private int pendingPotionSlot = -1;                   // 처리 대기 중인 포션 슬롯 선택 (-1이면 없음)
 
+    public event Action<Vector3> OnMoveCommandIssued;
+
     private InputActionMap playerMap;
     private InputAction moveAction;
     private InputAction attackAction;
@@ -47,10 +48,10 @@ public class PlayerInputReader : MonoBehaviour
     private InputAction worldMapAction;
     private InputAction[] potionSlotActions;              // 1/2/3 키. 인덱스 = 슬롯 번호
 
+#if UNITY_EDITOR
     private InputActionMap debugMap;
     private InputAction debugGiveMaterialsAction;         // F1. 빌드에서도 동작
     private InputAction debugGivePotionsAction;           // F2. 빌드에서도 동작
-#if UNITY_EDITOR
     private InputAction debugDamageAction;
 #endif
 
@@ -70,16 +71,15 @@ public class PlayerInputReader : MonoBehaviour
         aimAction = playerMap.FindAction("Aim", throwIfNotFound: true);
         worldMapAction = playerMap.FindAction("WorldMap", throwIfNotFound: true);
         potionSlotActions = new InputAction[PotionLoadout.SlotCount];
-        
+
         for (int i = 0; i < PotionLoadout.SlotCount; i++)
         {
             potionSlotActions[i] = playerMap.FindAction("PotionSlot" + (i + 1), throwIfNotFound: true);
         }
-
+#if UNITY_EDITOR
         debugMap = controls.FindActionMap("Debug", throwIfNotFound: true);
         debugGiveMaterialsAction = debugMap.FindAction("DebugGiveMaterials", throwIfNotFound: true);
         debugGivePotionsAction = debugMap.FindAction("DebugGivePotions", throwIfNotFound: true);
-#if UNITY_EDITOR
         debugDamageAction = debugMap.FindAction("DebugDamage", throwIfNotFound: true);
 #endif
     }
@@ -88,13 +88,17 @@ public class PlayerInputReader : MonoBehaviour
     void OnEnable()
     {
         playerMap.Enable();
+#if UNITY_EDITOR
         debugMap.Enable();
+#endif
     }
 
     void OnDisable()
     {
         playerMap.Disable();
+#if UNITY_EDITOR
         debugMap.Disable();
+#endif
     }
 
     // 복제한 입력 에셋을 정리한다
@@ -120,8 +124,6 @@ public class PlayerInputReader : MonoBehaviour
 
         if (rightDown)
             isMoveBlockedByUI = IsPointerOverRightClickConsumer();
-        if (!rightHeld)
-            isMoveBlockedByUI = false;
 
         if (!isMoveBlockedByUI && (rightDown || (rightHeld && Time.time >= nextHoldRepathAt)))
         {
@@ -130,9 +132,13 @@ public class PlayerInputReader : MonoBehaviour
             {
                 pendingDestination = dest;
                 HasPendingMove = true;
-                if (rightDown) ShowMoveMarker(dest);
+                if (rightDown) OnMoveCommandIssued?.Invoke(dest);
             }
         }
+
+        // 버튼을 뗐으면 다음 클릭을 위해 차단을 푼다. 이동 판정 뒤에 풀어야 같은 프레임에 누르고 뗀 클릭도 막힌다
+        if (!rightHeld)
+            isMoveBlockedByUI = false;
 
         // 좌클릭: 던지기. 클릭한 순간의 마우스 위치를 목표로 저장
         if (!pointerOverUI && attackAction.WasPressedThisFrame() && TryGetMouseWorldPoint(out Vector3 target))
@@ -201,14 +207,13 @@ public class PlayerInputReader : MonoBehaviour
 
     // 지도 키(Tab)를 이번 프레임에 눌렀는지
     public bool IsWorldMapPressed() => worldMapAction.WasPressedThisFrame();
-
+#if UNITY_EDITOR
     // 디버그 재료 추가 키(F1)를 이번 프레임에 눌렀는지. 빌드에서도 동작
     public bool IsDebugGiveMaterialsPressed() => debugGiveMaterialsAction.WasPressedThisFrame();
 
     // 디버그 포션 추가 키(F2)를 이번 프레임에 눌렀는지. 빌드에서도 동작
     public bool IsDebugGivePotionsPressed() => debugGivePotionsAction.WasPressedThisFrame();
 
-#if UNITY_EDITOR
     // 디버그 피격 키(H)를 이번 프레임에 눌렀는지
     public bool IsDebugDamagePressed() => debugDamageAction.WasPressedThisFrame();
 #endif
@@ -243,14 +248,6 @@ public class PlayerInputReader : MonoBehaviour
 
         point = navHit.position;
         return true;
-    }
-
-    void ShowMoveMarker(Vector3 position)
-    {
-        if (MoveMarker == null) return;
-        MoveMarker.transform.position = position;
-        MoveMarker.SetActive(false);   // 껐다 켜서 파티클 등을 다시 재생
-        MoveMarker.SetActive(true);
     }
 
     // 커서 바로 아래 UI가 우클릭을 쓰는 UI인지 확인한다

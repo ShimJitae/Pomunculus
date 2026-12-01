@@ -19,6 +19,7 @@ namespace Pomunculus.Items.Editor
             public int Id;
             public string Name;
             public string Description;
+            public string Details;
             public Sprite Icon;
             public float PhysicsElement;
             public float FireElement;
@@ -72,6 +73,7 @@ namespace Pomunculus.Items.Editor
                     potion.Id = row.Id;
                     potion.ItemName = row.Name;
                     potion.Description = row.Description;
+                    potion.Details = row.Details;
                     potion.Icon = row.Icon;
                     potion.PhysicsElement = row.PhysicsElement;
                     potion.FireElement = row.FireElement;
@@ -105,7 +107,7 @@ namespace Pomunculus.Items.Editor
             }
         }
 
-        // 프로젝트의 모든 PotionData를 찾아 PotionDatabase 목록을 다시 채운다
+        // 포션 폴더(OutputFolder)의 PotionData만 찾아 PotionDatabase 목록을 다시 채운다. 테스트 포션 등 다른 폴더의 포션은 넣지 않는다
         [MenuItem("Tools/GameData/포션 DB 갱신")]
         public static void UpdatePotionDatabase()
         {
@@ -121,7 +123,7 @@ namespace Pomunculus.Items.Editor
             List<PotionData> potions = new List<PotionData>();
             HashSet<int> ids = new HashSet<int>();
 
-            foreach (string guid in AssetDatabase.FindAssets("t:PotionData"))
+            foreach (string guid in AssetDatabase.FindAssets("t:PotionData", new[] { OutputFolder }))
             {
                 PotionData potion = AssetDatabase.LoadAssetAtPath<PotionData>(AssetDatabase.GUIDToAssetPath(guid));
 
@@ -173,7 +175,7 @@ namespace Pomunculus.Items.Editor
                 columns.Add(column, i);
             }
 
-            foreach (string required in new[] { "Id", "Name", "Desc", "icon_path", "PhysicsElement", "FireElement", "ColdElement", "WindElement" })
+            foreach (string required in new[] { "Id", "Name", "Desc", "Details", "icon_path", "PhysicsElement", "FireElement", "ColdElement", "WindElement" })
             {
                 if (!columns.ContainsKey(required))
                     throw new Exception($"필수 열이 없습니다: {required}");
@@ -235,6 +237,7 @@ namespace Pomunculus.Items.Editor
                     Id = id,
                     Name = itemName,
                     Description = cells[columns["Desc"]].Trim(),
+                    Details = cells[columns["Details"]].Trim(),
                     Icon = icon,
                     PhysicsElement = Number("PhysicsElement"),
                     FireElement = Number("FireElement"),

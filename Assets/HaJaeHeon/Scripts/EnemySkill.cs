@@ -15,16 +15,23 @@ public class EnemySkill : MonoBehaviour
 
     [SerializeField] private LayerMask hitLayers;      // Player 레이어만 체크
     [SerializeField] private float hitHeight = 2f;     // Rectangle 판정 높이 (공통)
+    [SerializeField] private Transform throwOrigin;    // 투척형 출발 위치 (손에 든 눈덩이·입 등). 비우면 몬스터 위치 + 패턴 Offset
+    [SerializeField] private GameObject heldThrowVisual;  // 예고 동안 손에 들고 있는 모습 (손 뼈 자식, 처음엔 꺼 둠). 없으면 비움
     [SerializeField] private EnemySkillPattern skillPattern = new();   // Enemy에서 이동
 
     
     private readonly Collider[] hitColliders = new Collider[16]; // 범위 검색 결과를 재사용하는 버퍼이며 한 번에 최대 16개의 콜라이더를 받는다. 추후 변경 할 수 도 있음
     private readonly HashSet<IDamageable> alreadyHitTargets = new(); // 하나의 대상에 여러 콜라이더가 있어도 한 번의 판정에서는 피해를 한 번만 적용한다.
+    private readonly List<IDamageable> hitTargets = new(); // 이번 타격에 맞은 대상. 패링 판정 뒤 피해를 준다
     private readonly List<Vector3> hitParticlePositions = new(); // 이번 타격에서 피격 파티클을 띄운 위치. 다른 플레이어에게 RPC로 보낸다.
     private bool isAttackActive;
     private float hitAcceptStartTime; // 이 시각 전의 판정 이벤트는 이전 공격 모션의 잔여 이벤트로 보고 무시
     private readonly Dictionary<GameObject, List<GameObject>> spawnPools = new();   // 프리팹별 소환 인스턴스 (꺼진 것을 재사용)
     private AudioManager.SoundHandle telegraphSoundHandle; // 재생중인 예고음 (공격 취소 시 정지용)
+    private bool isWaitingThrowLanding; // 투척형이 날아가는 중 (착지할 때 예고 표시를 끈다)
+    private bool hasPendingThrow;                     // 뼈 위치가 반영된 뒤(LateUpdate)에 던질 투척형이 있음
+    private EnemyPatternDataSO pendingThrowPattern;   // 던질 패턴 (그 사이 공격이 취소되면 던지지 않는다)
+    private float pendingThrowDamagePercent;          // 던질 때 쓸 피해 배율
 
     private Enemy enemy;
     private NavMeshAgent agent;
@@ -37,6 +44,22 @@ public class EnemySkill : MonoBehaviour
     {
         CacheComponents();
     }
+
+    // 애니메이션이 뼈 위치를 반영한 뒤라 손 위치가 정확하다
+    private void LateUpdate()
+    {
+        if (!hasPendingThrow)
+            return;
+
+        hasPendingThrow = false;
+
+        // 이벤트와 LateUpdate 사이에 공격이 취소(그로기·사망)되었으면 던지지 않는다
+        if (CurrentAttackPattern == null || CurrentAttackPattern != pendingThrowPattern)
+            return;
+
+        SpawnSkillParticle(pendingThrowDamagePercent, GetProjectilePrefab(pendingThrowPattern));
+    }
+
 
     // Enemy.OnEnable 마지막에 호출 (방장만). BG 그래프 지정 후라 사거리 설정이 가능
     public void Initialize()
@@ -113,11 +136,14 @@ public class EnemySkill : MonoBehaviour
     public void CancelAttack()
     {
         CurrentAttackPattern = null;
+        SetHeldThrowVisual(false);
+        hasPendingThrow = false;   // 던지기 직전에 취소되면 던지지 않는다
 
         if (isAttackActive)
             SetAttackActive(false);
 
-        if (attackIndicator != null)
+        // 이미 던진 투척형은 몬스터 상태와 상관없이 떨어지므로, 착지 전까지 예고 표시를 남긴다
+        if (attackIndicator != null && !isWaitingThrowLanding)
             attackIndicator.Hide();
 
         // 취소된 공격의 예고음 정지 (이미 끝났거나 다른 소리가 슬롯을 쓰면 audioManager가 무시
@@ -141,6 +167,10 @@ public class EnemySkill : MonoBehaviour
 
     private void ShowTelegraph()
     {
+        isWaitingThrowLanding = false;  // 새 예고가 표시를 가져간다 (이전 투척형 착지가 새 표시를 끄지 않도록)
+        SetHeldThrowVisual(IsThrowProjectile(GetProjectilePrefab(CurrentAttackPattern))); // 투척형 예고면 손에 든다.
+
+
         //PlayPatternSound(CurrentAttackPattern.TelegraphSound, transform.position); // 기 모으는 몬스터 위치에서 소리 재생
         telegraphSoundHandle = PlayPatternSound(CurrentAttackPattern.TelegraphSound, transform.position); //  기 모으는 몬스터 위치에서 소리 재생ㅇ
 
@@ -207,19 +237,91 @@ public class EnemySkill : MonoBehaviour
         }
     }
 
+    // 패턴의 스킬 파티클 프리팹에 붙은 투사체 (없으면 null)
+    private static EnemyProjectile GetProjectilePrefab(EnemyPatternDataSO attackPattern)
+    {
+        if (attackPattern == null || attackPattern.SkillParticle == null)
+            return null;
+
+        return attackPattern.SkillParticle.GetComponentInChildren<EnemyProjectile>(true);
+    }
+
+    private static bool IsThrowProjectile(EnemyProjectile projectilePrefab)
+    {
+        return projectilePrefab != null && projectilePrefab.MoveType == ProjectileMoveType.Throw;
+    }
+
+    // 손에 든 투척물 표시 (예고 시작에 켜고, 던질 때, 취소될 때 끈다)
+    private void SetHeldThrowVisual(bool isVisible)
+    {
+        if (heldThrowVisual != null && heldThrowVisual.activeSelf != isVisible)
+            heldThrowVisual.SetActive(isVisible);
+    }
+
     // 스킬 파티클 소환: 범위 중심에 패턴별 위치·회전 보정을 더함 (보정은 공격 방향 기준)
-    private void SpawnSkillParticle()
+    // 투사체 패턴이면 꺼낸 투사체에 패턴 SO 값을 넘겨 발사한다. 투척형은 몬스터 위치에서 출발
+    private void SpawnSkillParticle(float damagePercent, EnemyProjectile projectilePrefab)
     {
         EnemyPatternDataSO attackPattern = CurrentAttackPattern;
+        bool isThrow = projectilePrefab != null && projectilePrefab.MoveType == ProjectileMoveType.Throw;
 
-        Vector3 spawnPosition = GetAttackAreaCenter() + AttackRotation * attackPattern.SkillParticleOffset;
+        // 투척형은 손 위치가 있으면 거기서, 없으면 몬스터 위치 + 패턴 Offset에서 출발
+        Vector3 spawnPosition;
+        if (isThrow && throwOrigin != null)
+        {
+            spawnPosition = throwOrigin.position;
+        }
+        else
+        {
+            Vector3 spawnBasePosition = isThrow ? transform.position : GetAttackAreaCenter();
+            spawnPosition = spawnBasePosition + AttackRotation * attackPattern.SkillParticleOffset;
+        }
         Quaternion spawnRotation = AttackRotation * Quaternion.Euler(attackPattern.SkillParticleRotation);
-        Vector3 spawnScale = attackPattern.ScaleSkillParticleWithArea
+
+        // 투사체는 범위 크기에 맞춰 늘리지 않는다 (사거리·반경은 발사 값으로 처리)
+        bool useAreaScale = attackPattern.ScaleSkillParticleWithArea && projectilePrefab == null;
+        Vector3 spawnScale = useAreaScale
             ? GetAttackAreaScale()
             : attackPattern.SkillParticle.transform.localScale;
 
-        SkillParticlePool.Instance.Spawn(attackPattern.SkillParticle, spawnPosition, spawnRotation, spawnScale);
+        GameObject particleInstance = SkillParticlePool.Instance.Spawn(attackPattern.SkillParticle, spawnPosition, spawnRotation, spawnScale);
+
+        if (projectilePrefab == null)
+            return;
+
+        EnemyProjectile projectile = particleInstance.GetComponentInChildren<EnemyProjectile>();
+        if (projectile == null)
+            return;
+
+        AttackAreaData area = attackPattern.AttackArea;
+        int damage = Mathf.RoundToInt(attackPattern.GetDamageValue() * damagePercent / 100f);
+
+        if (isThrow)
+        {
+            isWaitingThrowLanding = true;
+            projectile.LaunchThrow(enemy, damage, GetAttackAreaCenter(), area.radius, HideThrowIndicator);
+        }
+        else
+        {
+            projectile.LaunchStraight(enemy, damage, area.length, area.width * 0.5f);
+        }
     }
+
+
+
+    /// 투척형 착지 알림: 그 사이 다음 예고가 시작되지 않았을 때만 표시를 끈다
+    private void HideThrowIndicator()
+    {
+        if (!isWaitingThrowLanding)
+            return;
+
+        isWaitingThrowLanding = false;
+
+        if (attackIndicator != null)
+            attackIndicator.Hide();
+    }
+
+
 
     public void SpawnHitParticle(EnemyPatternDataSO attackPattern, Vector3 hitPosition)
     {
@@ -241,11 +343,17 @@ public class EnemySkill : MonoBehaviour
         // 예고 중에 들어온 이벤트 = 기절로 멈췄다가 다시 재생된 이전 공격 모션의 것 → 표시·판정 모두 건드리지 않음
         // 예고 종료와 같은 프레임에 들어온 이벤트는 받아들인다
         const float hitAcceptTolerance = 0.1f;
+
         if (Time.time < hitAcceptStartTime - hitAcceptTolerance)
             return;
 
+        EnemyProjectile projectilePrefab = GetProjectilePrefab(CurrentAttackPattern);
+        bool isThrow = projectilePrefab != null && projectilePrefab.MoveType == ProjectileMoveType.Throw;
+        SetHeldThrowVisual(false);  // 던지는 순간 손에서 놓는다.
+
         // Animator는 모든 클라이언트에서 재생되므로, 표시 숨김은 판정 권한과 상관없이 모두 처리
-        if (attackIndicator != null)
+        // 투척형은 착지할 때 끈다 (HideThrowIndicator)
+        if (attackIndicator != null && !isThrow)
             attackIndicator.Hide();
 
         // 공격음이 있을 때만 예고음을 끊고 공격음으로 넘어감(다단히트는 첫 타격에서만 정지됨)
@@ -257,19 +365,43 @@ public class EnemySkill : MonoBehaviour
 
         telegraphSoundHandle = default;
 
-        // 연출 처리 이후 > 방 안에서는 마스터만 공격 판정을 진행한다.
         if (CurrentAttackPattern != null && CurrentAttackPattern.SkillParticle != null)
-            SpawnSkillParticle();
+        {
+            if (isThrow)
+            {
+                // 애니메이션 이벤트 시점에는 손 뼈가 아직 이전 프레임 위치라, 같은 프레임 LateUpdate에서 던진다
+                hasPendingThrow = true;
+                pendingThrowPattern = CurrentAttackPattern;
+                pendingThrowDamagePercent = damagePercent;
+            }
+            else
+            {
+                SpawnSkillParticle(damagePercent, projectilePrefab);
+            }
+        }
 
+        // 타격·직선형은 공격 범위 위치, 투척형은 던지는 몬스터 위치에서 소리 재생
         if (CurrentAttackPattern != null)
-            PlayPatternSound(CurrentAttackPattern.AttackSound, GetAttackAreaCenter()); // 타격,투사체는 공격 범위 위치에서 소리 재생
+        {
+            Vector3 attackSoundPosition = isThrow ? transform.position : GetAttackAreaCenter();
+            PlayPatternSound(CurrentAttackPattern.AttackSound, attackSoundPosition);
+        }
 
         if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient || !isAttackActive)
             return;
 
         // 마지막 타격에서만 공격 종료 (다단 히트는 중간 이벤트에서 상태를 유지)
         if (!hasNextHit)
+        {
             SetAttackActive(false);
+
+            // 이번 스킬을 끝냈으므로 다음 스킬을 사용할 대상을 지금 가장 가까운 플레이어로 정한다
+            enemy.RetargetToNearest();
+        }
+
+        // 투사체 패턴은 투사체가 직접 판정하므로 범위 판정(패링 포함)을 하지 않는다
+        if (projectilePrefab != null)
+            return;
 
         if (!enemy.CanDoAttack || CurrentAttackPattern == null)
             return;
@@ -290,9 +422,45 @@ public class EnemySkill : MonoBehaviour
         Vector3 areaCenter = AttackOrigin + AttackRotation * area.offset;
 
         int hitCount = OverlapArea(area, areaCenter, attackForward);
-        int damage = Mathf.RoundToInt( CurrentAttackPattern.GetDamageValue() * damagePercent / 100f);
-        alreadyHitTargets.Clear();
+        int damage = Mathf.RoundToInt(CurrentAttackPattern.GetDamageValue() * damagePercent / 100f);
+
+        CollectHitTargets(hitCount, area, areaCenter, attackForward);
+
+        // 패링 가능한 대상이 하나라도 맞았으면 이번 타격 전체를 취소하고 몬스터를 그로기 상태로 만든다
+        if (CurrentAttackPattern.CanBeParried && TryGetParryingTarget(out Entity parryingTarget))
+        {
+            enemy.EnterParryGroggy(parryingTarget.transform.position);
+            return;
+        }
+
         hitParticlePositions.Clear();
+
+        foreach (IDamageable damageTarget in hitTargets)
+        {
+            Component targetComponent = (Component)damageTarget;
+            damageTarget.TakeDamage(damage, AttackOrigin);
+
+            // 맞은 대상 위치에 피격 파티클. 방장은 바로 생성하고 다른 플레이어에게는 반복문이 끝난 뒤 한 번에 보낸다
+            if (CurrentAttackPattern.HitParticle != null)
+            {
+                Vector3 hitPosition = targetComponent.transform.position;
+                SpawnHitParticle(CurrentAttackPattern, hitPosition);
+                hitParticlePositions.Add(hitPosition);
+            }
+        }
+
+        if (hitParticlePositions.Count > 0)
+            enemy.SendShowHitParticle(CurrentAttackPattern.PatternId, hitParticlePositions);
+    }
+
+
+
+
+    // 범위 검색 결과에서 실제로 맞은 대상을 모은다. 자기 자신, 중복, 부채꼴 각도 밖의 대상은 제외한다
+    private void CollectHitTargets(int hitCount, AttackAreaData area, Vector3 areaCenter, Vector3 attackForward)
+    {
+        hitTargets.Clear();
+        alreadyHitTargets.Clear();
 
         for (int index = 0; index < hitCount; index++)
         {
@@ -310,19 +478,29 @@ public class EnemySkill : MonoBehaviour
                     continue;
             }
 
-            damageTarget.TakeDamage(damage, AttackOrigin);
+            hitTargets.Add(damageTarget);
+        }
+    }
 
-            // 맞은 대상 위치에 피격 파티클. 방장은 바로 생성하고 다른 플레이어에게는 반복문이 끝난 뒤 한 번에 보낸다
-            if (CurrentAttackPattern.HitParticle != null)
+
+
+    // 맞은 대상 중 패링할 수 있는 상태(석화 등)인 첫 번째 대상을 찾는다
+    private bool TryGetParryingTarget(out Entity parryingTarget)
+    {
+        foreach (IDamageable damageTarget in hitTargets)
+        {
+            if (damageTarget is Entity entity && entity.CanParry && !entity.CheckDie())
             {
-                Vector3 hitPosition = targetComponent.transform.position;
-                SpawnHitParticle(CurrentAttackPattern, hitPosition);
-                hitParticlePositions.Add(hitPosition);
+                parryingTarget = entity;
+                return true;
             }
         }
-        if (hitParticlePositions.Count > 0)
-            enemy.SendShowHitParticle(CurrentAttackPattern.PatternId, hitParticlePositions);
+
+        parryingTarget = null;
+        return false;
     }
+
+
 
     // 사각형은 박스로, 원과 부채꼴은 구로 후보를 수집하며 부채꼴 각도는 호출부에서 추가 검사한다.
     private int OverlapArea(AttackAreaData area, Vector3 areaCenter, Vector3 attackForward)
@@ -337,6 +515,8 @@ public class EnemySkill : MonoBehaviour
 
         return Physics.OverlapSphereNonAlloc(areaCenter, area.radius, hitColliders, hitLayers, QueryTriggerInteraction.Ignore);
     }
+
+
 
     // 전용 패턴과 기본 공격에서 사용하는 공격, 피격 파티클을 풀에 미리 준비한다.
     public void PrewarmParticles()
@@ -353,6 +533,8 @@ public class EnemySkill : MonoBehaviour
         PrewarmPattern(enemy.Data.GetNormalAttackPattern());
     }
 
+
+
     private void PrewarmPattern(EnemyPatternDataSO patternData)
     {
         if (patternData == null)
@@ -361,6 +543,8 @@ public class EnemySkill : MonoBehaviour
         SkillParticlePool.Instance.Prewarm(patternData.SkillParticle);
         SkillParticlePool.Instance.Prewarm(patternData.HitParticle);
     }
+
+
 
     public AudioManager.SoundHandle PlayPatternSound(AudioSO patternSound, Vector3 soundPosition)
     {
