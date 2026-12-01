@@ -29,6 +29,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 6398676829056186882, guid: ba987d0e6e1a79ed02abd97e193b8c77, type: 3}
   impactEffectPrefab: {fileID: 7886700137037877471, guid: 3673c539c11ca624e83a172e9c1a3788, type: 3}
   impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 75fac817507d6d2469f3c3361b75da44, type: 2}
   effects:
   - rid: 3760827426074525921
   - rid: 3760827426074525922
@@ -65,6 +66,7 @@ MonoBehaviour:
         duration: 8
         tickInterval: 1
         zoneEffectPrefab: {fileID: 9042989739454324026, guid: 36958a537277240408e1680534707fee, type: 3}
+        zoneLoopSound: {fileID: 0}
         tickEffects:
         - rid: 3760827426074525924
         - rid: 3760827426074525925

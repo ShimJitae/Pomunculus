@@ -2445,6 +2445,7 @@ GameObject:
   - component: {fileID: 231888999}
   - component: {fileID: 231888998}
   - component: {fileID: 231889000}
+  - component: {fileID: 231889001}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2606,6 +2607,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0356762f4ec22a74aa2a4e5eb130ca39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AspectLetterbox
+--- !u!81 &231889001
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231888994}
+  m_Enabled: 1
 --- !u!1001 &246462218
 PrefabInstance:
   m_ObjectHideFlags: 0

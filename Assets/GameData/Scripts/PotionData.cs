@@ -43,6 +43,10 @@ namespace Pomunculus.Items
         [Min(0f)][SerializeField] private float impactEffectLifetime;
         public float ImpactEffectLifetime => impactEffectLifetime;
 
+        [Tooltip("착탄 시 낼 소리 (선택)")]
+        [SerializeField] private AudioSO impactSound;
+        public AudioSO ImpactSound => impactSound;
+
         [Tooltip("착탄 시 대상에게 순서대로 적용할 효과")]
         [SerializeReference] private List<PotionEffect> effects = new List<PotionEffect>();
 

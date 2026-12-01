@@ -12,6 +12,8 @@ public class ZonePotionEffect : SpawnPotionEffect
     [Min(0.1f)][SerializeField] private float tickInterval = 0.5f;
     [Tooltip("장판이 깔려 있는 동안 보여 줄 이펙트 (선택). 장판의 자식으로 만들어 장판과 함께 사라진다")]
     [SerializeField] private GameObject zoneEffectPrefab;
+    [Tooltip("장판이 깔려 있는 동안 낼 반복 소리 (선택). AudioSO의 Loop를 켜 둔다. 장판이 사라지기 시작하면 멈춘다")]
+    [SerializeField] private AudioSO zoneLoopSound;
 
     [Tooltip("장판 안 대상에게 틱마다 줄 효과")]
     [PotionEffectPicker(allowSpawn: false)]
@@ -32,5 +34,6 @@ public class ZonePotionEffect : SpawnPotionEffect
 
         if (zoneEffectPrefab != null)
             UnityEngine.Object.Instantiate(zoneEffectPrefab, zone.transform, false);
+        zone.PlayLoopSound(zoneLoopSound);
     }
 }
