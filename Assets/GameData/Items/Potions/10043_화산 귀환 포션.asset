@@ -27,6 +27,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 6398676829056186882, guid: 3084af7b58d1238acd1804df1842b3ef, type: 3}
   impactEffectPrefab: {fileID: 8400656088069008399, guid: 554cb09931db4354cbcac32e984ffda2, type: 3}
   impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 1b55f90e344037047bd40b21f9128bad, type: 2}
   effects:
   - rid: 3760827426074525885
   references:
@@ -37,3 +38,4 @@ MonoBehaviour:
       data:
         affectedTargets: 5
         destinationRegion: 2
+        arrivalSound: {fileID: 11400000, guid: 1b55f90e344037047bd40b21f9128bad, type: 2}

@@ -27,6 +27,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 6398676829056186882, guid: f70214b1d2221d99b35aa4b378af3e80, type: 3}
   impactEffectPrefab: {fileID: 9037726904891116415, guid: 049b09320860baf40a8c2bd4e7f88491, type: 3}
   impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 168cc80bfbd62fe4697b6883c24e44e1, type: 2}
   effects:
   - rid: 3760827426074525935
   - rid: 3760827426074525936
@@ -57,6 +58,7 @@ MonoBehaviour:
         delay: 0
         burstEffectPrefab: {fileID: 0}
         burstEffectLifetime: 1.5
+        burstSound: {fileID: 0}
         burstEffects:
         - rid: 3760827426074525937
     - rid: 3760827426074525937

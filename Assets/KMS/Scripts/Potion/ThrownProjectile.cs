@@ -18,6 +18,9 @@ public class ThrownProjectile : MonoBehaviour
     [Tooltip("생성한 착탄 이펙트 유지시간")]
     [SerializeField] private float impactEffectLifeTime = 1f;
 
+    [Tooltip("포션에 착탄 소리가 없을 때 낼 소리 (빈 병 등)")]
+    [SerializeField] private AudioSO impactSound;
+
     private Rigidbody rb;
     private int fallbackDamage;          // 효과가 없는 포션(빈 병)의 기본 피해
     private LayerMask hitLayers;
@@ -130,6 +133,11 @@ public class ThrownProjectile : MonoBehaviour
             float lifetime = potion != null && potion.ImpactEffectLifetime > 0f ? potion.ImpactEffectLifetime : impactEffectLifeTime;
             Destroy(impactEffect, lifetime);
         }
+
+        // 착탄 지점에서 소리를 낸다 (모든 화면에서 각자 재생). 포션에 소리가 없으면 투척물 프리팹의 소리를 쓴다
+        AudioSO sound = potion != null && potion.ImpactSound != null ? potion.ImpactSound : impactSound;
+        if (sound != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySound(sound, point);
 
         //MMF_Player fb = FindAnyObjectByType<MMF_Player>();
         //fb.PlayFeedbacks();
