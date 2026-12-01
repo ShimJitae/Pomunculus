@@ -6,10 +6,16 @@ public class EnemyAttackIndicator : MonoBehaviour
     private static readonly int fillId = Shader.PropertyToID("_Fill");
     private static readonly int angleId = Shader.PropertyToID("_Angle");
     private static readonly int isRectId = Shader.PropertyToID("_IsRect");
+    private static readonly int colorId = Shader.PropertyToID("_Color");
 
     [SerializeField] private MeshRenderer indicatorRenderer;
     [SerializeField] private float groundOffset = 0.05f;   // 바닥과 겹쳐 깜빡이는 것 방지
     [SerializeField] private float extraShowTime = 1f;     // 판정 이벤트 누락 대비 안전 숨김
+
+    [Header("스킬 종류별 장판 색")]
+    [SerializeField] private Color attackColor = new Color(1f, 0.2f, 0.2f);
+    [SerializeField] private Color selfHealColor = new Color(0.2f, 1f, 0.3f);
+    [SerializeField] private Color debuffColor = new Color(0.6f, 0.2f, 1f);
 
     private MaterialPropertyBlock propertyBlock;
     private float telegraphDuration;
@@ -25,7 +31,7 @@ public class EnemyAttackIndicator : MonoBehaviour
         Hide();
     }
 
-    public void Show(AttackAreaData area, Vector3 origin, Quaternion rotation, float duration)
+    public void Show(AttackAreaData area, SkillEffectType skillEffect, Vector3 origin, Quaternion rotation, float duration)
     {
         if (area.shape == AttackAreaShape.None || indicatorRenderer == null)
             return;
@@ -56,6 +62,7 @@ public class EnemyAttackIndicator : MonoBehaviour
         propertyBlock.SetFloat(angleId, area.shape == AttackAreaShape.Sector ? area.angle : 360f);
         propertyBlock.SetFloat(isRectId, isRectangle ? 1f : 0f);
         propertyBlock.SetFloat(fillId, 0f);
+        propertyBlock.SetColor(colorId, GetEffectColor(skillEffect));
         indicatorRenderer.SetPropertyBlock(propertyBlock);
 
         telegraphDuration = Mathf.Max(duration, 0.01f);
@@ -70,6 +77,20 @@ public class EnemyAttackIndicator : MonoBehaviour
 
         if (indicatorRenderer != null)
             indicatorRenderer.enabled = false;
+    }
+
+    // 스킬 종류에 맞는 장판 색
+    private Color GetEffectColor(SkillEffectType skillEffect)
+    {
+        switch(skillEffect)
+        {
+            case SkillEffectType.SelfHeal:
+                return selfHealColor;
+            case SkillEffectType.Debuff:
+                return debuffColor;
+            default:
+                return attackColor;
+        }
     }
 
     private void LateUpdate()

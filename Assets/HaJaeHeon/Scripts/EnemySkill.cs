@@ -32,6 +32,8 @@ public class EnemySkill : MonoBehaviour
     private bool hasPendingThrow;                     // 뼈 위치가 반영된 뒤(LateUpdate)에 던질 투척형이 있음
     private EnemyPatternDataSO pendingThrowPattern;   // 던질 패턴 (그 사이 공격이 취소되면 던지지 않는다)
     private float pendingThrowDamagePercent;          // 던질 때 쓸 피해 배율
+    private GameObject followingSkillParticle;      // 몬스터를 따라다니는 중인 스킬 파티클(오라)
+    private Vector3 followOffset; // 소환 순간 몬스터 위치와의 거리(따라가는동안 유지)
 
     private Enemy enemy;
     private NavMeshAgent agent;
@@ -48,6 +50,8 @@ public class EnemySkill : MonoBehaviour
     // 애니메이션이 뼈 위치를 반영한 뒤라 손 위치가 정확하다
     private void LateUpdate()
     {
+        UpdateFollowingSkillParticle();
+
         if (!hasPendingThrow)
             return;
 
@@ -138,6 +142,7 @@ public class EnemySkill : MonoBehaviour
         CurrentAttackPattern = null;
         SetHeldThrowVisual(false);
         hasPendingThrow = false;   // 던지기 직전에 취소되면 던지지 않는다
+        StopFollowingSkillParticle();   // 사망,그로기,비활성화시 따라다니던 파티클 Off
 
         if (isAttackActive)
             SetAttackActive(false);
@@ -177,7 +182,7 @@ public class EnemySkill : MonoBehaviour
         if (attackIndicator == null || CurrentAttackPattern.AttackArea.shape == AttackAreaShape.None)
             return;
 
-        attackIndicator.Show(CurrentAttackPattern.AttackArea, AttackOrigin, AttackRotation, CurrentAttackPattern.Telegraph);
+        attackIndicator.Show(CurrentAttackPattern.AttackArea, CurrentAttackPattern.SkillEffect, AttackOrigin, AttackRotation, CurrentAttackPattern.Telegraph);
     }
 
     // 미리 정해진 다음 패턴의 사용 사거리로 BG 사거리를 맞춤
@@ -286,6 +291,14 @@ public class EnemySkill : MonoBehaviour
 
         GameObject particleInstance = SkillParticlePool.Instance.Spawn(attackPattern.SkillParticle, spawnPosition, spawnRotation, spawnScale);
 
+        // 오라처럼 따라다니는 패턴은 몬스터와의 거리를 기억해 두고 LateUpdate에서 따라간다 (투사체는 제외)
+        if (attackPattern.FollowCaster && projectilePrefab == null)
+        {
+            StopFollowingSkillParticle();   // 이전 오라가 남아 있으면 끈다 (겹쳐서 두 번 걸리지 않도록)
+            followingSkillParticle = particleInstance;
+            followOffset = particleInstance.transform.position - transform.position;
+        }
+
         if (projectilePrefab == null)
             return;
 
@@ -321,6 +334,30 @@ public class EnemySkill : MonoBehaviour
             attackIndicator.Hide();
     }
 
+    // 따라다니는 스킬 파티클을 몬스터 위치로 옮긴다. 파티클이 꺼지면(Stop Action : Disable) 따라가기를 멈춘다
+    private void UpdateFollowingSkillParticle()
+    {
+        if (followingSkillParticle == null)
+            return;
+
+        if (!followingSkillParticle.activeSelf)
+        {
+            followingSkillParticle = null;
+            return;
+        }
+
+        followingSkillParticle.transform.position = transform.position + followOffset;
+    }
+
+
+    // 따라다니는 스킬 파티클을 풀로 돌려보내고 따라가기를 멈춘다.
+    private void StopFollowingSkillParticle()
+    {
+        if (followingSkillParticle != null && followingSkillParticle.activeSelf)
+            followingSkillParticle.SetActive(false);
+
+        followingSkillParticle = null;
+    }
 
 
     public void SpawnHitParticle(EnemyPatternDataSO attackPattern, Vector3 hitPosition)

@@ -17,7 +17,7 @@ MonoBehaviour:
   monsterId: 40005
   patternName: "\uC2DD\uC778\uC2DD\uBB3C_\uC0B0\uC131\uC561 \uBFCC\uB9AC\uAE30"
   skillEffect: 0
-  telegraph: 1
+  telegraph: 0.5
   value: 15
   recovery: 0.25
   interval: 2.5
@@ -32,8 +32,8 @@ MonoBehaviour:
     width: 0
     length: 0
     offset: {x: 0, y: 0, z: 0}
-  skillParticle: {fileID: 0}
-  hitParticle: {fileID: 0}
+  skillParticle: {fileID: 4632126724119340910, guid: 098f149678f903e4f8ebbbd21314a2c6, type: 3}
+  hitParticle: {fileID: 1334071670866236, guid: 2d5a82f7b756bd747995a97c85ffb8c4, type: 3}
   skillParticleOffset: {x: 0, y: 0, z: 0}
   skillParticleRotation: {x: 0, y: 0, z: 0}
   scaleSkillParticleWithArea: 1
