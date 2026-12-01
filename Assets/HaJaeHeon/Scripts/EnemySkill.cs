@@ -177,7 +177,7 @@ public class EnemySkill : MonoBehaviour
         if (attackIndicator == null || CurrentAttackPattern.AttackArea.shape == AttackAreaShape.None)
             return;
 
-        attackIndicator.Show(CurrentAttackPattern.AttackArea, AttackOrigin, AttackRotation, CurrentAttackPattern.Telegraph);
+        attackIndicator.Show(CurrentAttackPattern.AttackArea, CurrentAttackPattern.SkillEffect, AttackOrigin, AttackRotation, CurrentAttackPattern.Telegraph);
     }
 
     // 미리 정해진 다음 패턴의 사용 사거리로 BG 사거리를 맞춤

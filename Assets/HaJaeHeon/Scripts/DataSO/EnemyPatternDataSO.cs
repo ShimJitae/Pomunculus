@@ -6,6 +6,7 @@ public enum SkillEffectType
 {
     Attack,
     SelfHeal,
+    Debuff,
 }
 
 public enum AttackAreaShape
