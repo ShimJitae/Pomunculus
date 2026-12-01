@@ -41,6 +41,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 2948371239048052817
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 10
     - rid: 3760827426074525987
       type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
       data:
@@ -67,6 +72,7 @@ MonoBehaviour:
         zoneLoopSound: {fileID: 0}
         tickEffects:
         - rid: 3760827426074525990
+        - rid: 2948371239048052817
     - rid: 3760827426074525990
       type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
       data:

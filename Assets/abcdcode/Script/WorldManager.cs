@@ -13,6 +13,7 @@ public class WorldManager : Singleton<WorldManager>
 {
     public void Init()
     {
+
         if (m_initialized) return;
         Debug.Log($"WorldManager Init");
         m_catalog = Resources.Load<NetworkPrefabCatalog>("NetworkPrefabCatalog");
@@ -21,6 +22,7 @@ public class WorldManager : Singleton<WorldManager>
         NetworkPrefabCatalog.ValidateHashIds(m_catalog.Entries, Debug.LogError);
         foreach(var e in m_catalog.Entries)
         {
+            if (e == null) continue;
             int hashId = NetworkPrefabCatalog.GetHashId(e.name);
             if (m_prefabs.ContainsKey(hashId)) continue; // 충돌은 위에서 로그로 보고됨. 먼저 등록된 쪽 유지
             m_keyDic.Add(e.name, hashId);
