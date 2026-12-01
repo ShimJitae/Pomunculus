@@ -77,6 +77,7 @@ public class EnemyPatternDataSO : ScriptableObject
     [SerializeField] private Vector3 skillParticleOffset;                 // 위치 보정: x 옆, y 높이, z 앞
     [SerializeField] private Vector3 skillParticleRotation;               // 회전 보정 (Vefects 이펙트는 Y -90부터 시작)
     [SerializeField] private bool scaleSkillParticleWithArea = true;      // 범위 크기에 맞춰 스케일 조절
+    [SerializeField] private bool followCaster;
 
     [Header("사운드 (비우면 해당 타이밍에 재생 안함)")]
     [SerializeField] private AudioSO telegraphSound; // 예고 시작(기 모으기, 경고음)
@@ -100,6 +101,7 @@ public class EnemyPatternDataSO : ScriptableObject
     public int PatternWeight => patternWeight;
     public float UseRange => useRange;
     public AttackAreaData AttackArea => attackArea;
+    public bool FollowCaster => followCaster;
     public string AnimatorTrigger => animatorTrigger.ToString();
     public GameObject SkillParticle => skillParticle;
     public GameObject HitParticle => hitParticle;
