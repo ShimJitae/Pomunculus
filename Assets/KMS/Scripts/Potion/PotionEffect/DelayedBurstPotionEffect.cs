@@ -14,6 +14,8 @@ public class DelayedBurstPotionEffect : SpawnPotionEffect
     [Tooltip("터질 때 생성할 이펙트 (선택)")]
     [SerializeField] private GameObject burstEffectPrefab;
     [Min(0.1f)][SerializeField] private float burstEffectLifetime = 2f;
+    [Tooltip("터질 때 낼 소리 (선택)")]
+    [SerializeField] private AudioSO burstSound;
 
     [Tooltip("터질 때 범위 안 대상에게 줄 효과")]
     [PotionEffectPicker(allowSpawn: false)]
@@ -30,5 +32,6 @@ public class DelayedBurstPotionEffect : SpawnPotionEffect
         PotionZone marker = UnityEngine.Object.Instantiate(markerPrefab, spawnPoint, Quaternion.identity);
         marker.InitializeBurst(radius, delay, burstEffects, burstEffectPrefab, burstEffectLifetime,
             context.Thrower, context.HitLayers);
+        marker.SetBurstSound(burstSound);
     }
 }
