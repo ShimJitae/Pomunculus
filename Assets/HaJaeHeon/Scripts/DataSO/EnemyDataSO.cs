@@ -38,6 +38,8 @@ public class EnemyDataSO : EntityDataSO
     [SerializeField] private BehaviorGraph behaviourGraph;
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private EnemyPatternDataSO normalAttackPattern;
+    [SerializeField] private int dropItemCount;
+    [SerializeField] private int dropItemAmount;
 
     [Header("소리 SO")]
     [SerializeField] private AudioSO groggySound;
@@ -45,6 +47,10 @@ public class EnemyDataSO : EntityDataSO
 
     public AudioSO GroggySound => groggySound;
     public AudioSO DieSound => dieSound;
+
+    // 드랍 아이템 / count > 떨어지는 갯수 / Amount > 중첩 수
+    public int DropItemCount => dropItemCount;
+    public int DropItemAmount => dropItemAmount;
 
     public int GetEnemyId()
     {

@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using Photon.Pun;
+using Pomunculus.Items;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -27,6 +28,7 @@ public class Enemy : Entity, IWorldRPC, IHealable
     [SerializeField] private float chaseSpeedMultiplier = 2f; // 추적 시 이동속도 배율
     [SerializeField] private float parryKnockbackDistance = 2f;    // 패링당했을 때 밀려나는 거리(m)
     [SerializeField] private float parryKnockbackDuration = 0.2f;  // 그 거리를 밀려나는 데 걸리는 시간(초)
+    [SerializeField] private float dropItemSpawnPositionYOffset = 0.5f; // 아이템 드랍 시 y축 위로 여유공간 두고 생성
 
     private bool IsDamageBlock => IsInvincible || CheckDie();
     private NavMeshAgent agent;
@@ -241,7 +243,17 @@ public class Enemy : Entity, IWorldRPC, IHealable
                 GameObject dropItemPrefab = DataDBManager.Instance.ItemDatabase.GetItemPrefab(dropItemId);
 
                 if (dropItemPrefab != null)
-                    WorldManager.Instance.Spawn(dropItemPrefab.name, FindFreeDropPosition(transform.position + DataDBManager.Instance.ItemDropOffset), Quaternion.identity);
+                {
+                    // 드랍 아이템 중첩 수 변경
+                    dropItemPrefab.GetComponent<MaterialPickup>().SetAmount(EnemySo.DropItemAmount);
+
+                    // 드랍 아이템 갯수만큼 반복 (위치도 조금씩 조정)
+                    for (int i = 0; i < EnemySo.DropItemCount; i++)
+                    {
+                        Vector3 dropPosition = transform.position + DataDBManager.Instance.ItemDropOffset + Vector3.up * (i * dropItemSpawnPositionYOffset);
+                        WorldManager.Instance.Spawn(dropItemPrefab.name, FindFreeDropPosition(dropPosition), Quaternion.identity);
+                    }
+                }
             }
             StartCoroutine(WaitDieAnimation());
         }
