@@ -16,12 +16,20 @@ public class PickupUIPresenter : IDisposable
         this.view = view;
 
         player.OnItemGranted += HandleItemGranted;
+        if (player.AutoResist != null)
+            player.AutoResist.OnPotionAutoUsed += HandlePotionAutoUsed;
     }
 
     // 방장이 지급을 확정한 아이템을 표시용 데이터로 바꿔 View에 넘긴다
     private void HandleItemGranted(int itemId, int amount)
     {
         view.ShowPickup(CreateToastData(itemId, amount));
+    }
+
+    // 저주를 막으려고 저항 포션을 자동으로 쓰면 알린다
+    private void HandlePotionAutoUsed(PotionData potion)
+    {
+        view.ShowPickup(new PickupToastData(potion.ItemName, 1, potion.Icon, PickupCategory.Potion, "자동 사용", "-1"));
     }
 
     // 아이템 ID로 재료 → 포션 순으로 데이터를 찾아 이름·아이콘·분류를 채운다
@@ -43,5 +51,7 @@ public class PickupUIPresenter : IDisposable
     public void Dispose()
     {
         player.OnItemGranted -= HandleItemGranted;
+        if (player.AutoResist != null)
+            player.AutoResist.OnPotionAutoUsed -= HandlePotionAutoUsed;
     }
 }

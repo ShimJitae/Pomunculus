@@ -55,10 +55,11 @@ public class PickupToastView : MonoBehaviour
         sequence?.Kill();
 
         itemNameText.text = data.ItemName;
-        amountText.text = $"×{data.Amount}";
+        amountText.text = string.IsNullOrEmpty(data.AmountLabel) ? $"×{data.Amount}" : data.AmountLabel;
         icon.sprite = data.Icon;
         icon.enabled = data.Icon != null;   // 아이콘이 없으면 흰 사각형이 뜨니까 숨김
-        categoryText.text = data.Category == PickupCategory.Potion ? "포션" : "재료";
+        categoryText.text = !string.IsNullOrEmpty(data.CategoryLabel) ? data.CategoryLabel
+            : data.Category == PickupCategory.Potion ? "포션" : "재료";
         categoryText.color = data.Category == PickupCategory.Potion ? potionColor : materialColor;
 
         slotLayout.preferredHeight = 0;

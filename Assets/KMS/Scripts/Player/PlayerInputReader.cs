@@ -46,7 +46,7 @@ public class PlayerInputReader : MonoBehaviour
     private InputAction pointAction;
     private InputAction aimAction;
     private InputAction worldMapAction;
-    private InputAction[] potionSlotActions;              // 1/2/3 키. 인덱스 = 슬롯 번호
+    private InputAction[] potionSlotActions;              // 1/2/3/4 키. 인덱스 = 슬롯 번호
 
 #if UNITY_EDITOR
     private InputActionMap debugMap;
@@ -150,7 +150,7 @@ public class PlayerInputReader : MonoBehaviour
         if (dodgeAction.WasPressedThisFrame()) dodgePressedAt = Time.time;
         if (interactAction.WasPressedThisFrame()) interactPressedAt = Time.time;
 
-        // 1/2/3: 포션 슬롯 선택. 같은 프레임에 여러 개를 누르면 뒤 번호가 우선
+        // 1/2/3/4: 포션 슬롯 선택. 같은 프레임에 여러 개를 누르면 뒤 번호가 우선
         for (int i = 0; i < potionSlotActions.Length; i++)
         {
             if (potionSlotActions[i].WasPressedThisFrame()) pendingPotionSlot = i;

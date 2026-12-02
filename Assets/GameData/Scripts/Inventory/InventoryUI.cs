@@ -48,14 +48,29 @@ namespace Pomunculus.Items
         [Header("사운드")]
         [SerializeField] private AudioSO inventoryCloseSound;
 
+        [Header("저항 포션 자동 사용")]
+        [Tooltip("인벤토리 왼쪽 아래의 자동 사용 토글")]
+        [SerializeField] private Toggle autoResistToggle;
+        [SerializeField] private AudioSO autoResistToggleSound;
+
 
         public event Action<bool> OnOpenChanged;
         public bool IsOpen => isActiveAndEnabled;
 
         private InventoryTab currentTab = InventoryTab.All;
 
+        // 토글을 누르면 설정을 바꾸도록 연결한다
+        private void Awake()
+        {
+            if (autoResistToggle != null)
+                autoResistToggle.onValueChanged.AddListener(HandleAutoResistToggleChanged);
+        }
+
         private void OnEnable()
         {
+            AutoResistSetting.OnChanged += SyncAutoResistToggle;
+            SyncAutoResistToggle(AutoResistSetting.IsEnabled);
+
             if (inventory == null)
                 return;
 
@@ -64,8 +79,26 @@ namespace Pomunculus.Items
             OnOpenChanged?.Invoke(true);
         }
 
+        // 토글 클릭으로 저항 포션 자동 사용을 켜고 끈다
+        private void HandleAutoResistToggleChanged(bool isOn)
+        {
+            AutoResistSetting.IsEnabled = isOn;
+
+            if (autoResistToggleSound != null && AudioManager.Instance != null)
+                AudioManager.Instance.PlaySound(autoResistToggleSound);
+        }
+
+        // 설정 값을 토글 표시에 맞춘다. 클릭 이벤트는 다시 발생시키지 않는다
+        private void SyncAutoResistToggle(bool isEnabled)
+        {
+            if (autoResistToggle != null)
+                autoResistToggle.SetIsOnWithoutNotify(isEnabled);
+        }
+
         private void OnDisable()
         {
+            AutoResistSetting.OnChanged -= SyncAutoResistToggle;
+
             if (inventory != null)
                 inventory.Changed -= Refresh;
 
