@@ -2445,6 +2445,7 @@ GameObject:
   - component: {fileID: 231888999}
   - component: {fileID: 231888998}
   - component: {fileID: 231889000}
+  - component: {fileID: 231889001}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2606,6 +2607,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0356762f4ec22a74aa2a4e5eb130ca39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AspectLetterbox
+--- !u!81 &231889001
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231888994}
+  m_Enabled: 1
 --- !u!1001 &246462218
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3090,11 +3099,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 937548460049179443, guid: 221cbd062027e08468fdef6714abb672, type: 3}
+    - target: {fileID: 5303201326634462651, guid: 221cbd062027e08468fdef6714abb672, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 937548460049179443, guid: 221cbd062027e08468fdef6714abb672, type: 3}
+    - target: {fileID: 5303201326634462651, guid: 221cbd062027e08468fdef6714abb672, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -3265,12 +3274,12 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 221cbd062027e08468fdef6714abb672, type: 3}
 --- !u!1 &363368493 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 3236680606166854345, guid: 221cbd062027e08468fdef6714abb672, type: 3}
+  m_CorrespondingSourceObject: {fileID: 507619311954614524, guid: 221cbd062027e08468fdef6714abb672, type: 3}
   m_PrefabInstance: {fileID: 363368492}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &363368494 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8387190345246696708, guid: 221cbd062027e08468fdef6714abb672, type: 3}
+  m_CorrespondingSourceObject: {fileID: 704937885942959574, guid: 221cbd062027e08468fdef6714abb672, type: 3}
   m_PrefabInstance: {fileID: 363368492}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

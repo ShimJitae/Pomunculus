@@ -33,6 +33,9 @@ public class EnemyProjectile : MonoBehaviour
     [SerializeField] private ParticleSystem impactEffect;              // 터지는 이펙트 (이 오브젝트 밖, 루트의 자식)
     [SerializeField] private ParticleSystem[] extraClearEffects;       // 스스로 날아가는 다른 파티클 (루트의 불덩이 머리 등). 끝날 때 입자만 지운다
 
+    [Header("사운드")]
+    [SerializeField] private AudioSO impactSound; // 터지는 순간의 소리
+
     private readonly RaycastHit[] targetHits = new RaycastHit[8];
     private readonly Collider[] landingHits = new Collider[16];
     private readonly HashSet<IDamageable> landingTargets = new();
@@ -291,5 +294,17 @@ public class EnemyProjectile : MonoBehaviour
             impactEffect.transform.position = endPosition;
             impactEffect.Play(true);
         }
+
+        if (playImpact)
+            PlayImpactSound(endPosition);
+    }
+
+    // 터지는 순간 소리, 투사체는 모든 클라이언트에서 같이 날아가므로 각자 로컬에서 소리 출력
+    private void PlayImpactSound(Vector3 impactPosition)
+    {
+        if (impactSound == null || AudioManager.Instance == null)
+            return;
+
+        AudioManager.Instance.PlaySound(impactSound, impactPosition);
     }
 }
