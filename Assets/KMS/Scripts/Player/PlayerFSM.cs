@@ -43,6 +43,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
     public PotionLoadout Loadout { get; } = new PotionLoadout();
     public RecipeJournal Recipes { get; } = new RecipeJournal();
     public PotionCraftHistory CraftHistory { get; } = new PotionCraftHistory();
+    public CurseAutoResist AutoResist { get; private set; }   // 저주 직전 저항 포션 자동 사용
     public PlayerAnimator Animator { get; private set; }
     public PlayerActionGate Actions { get; private set; }
 
@@ -100,6 +101,7 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         Motor.Initialize(Tuning, Data.GetSpeed());
         Stats = new PlayerStats(this, Data);
         Actions = new PlayerActionGate(this);
+        AutoResist = new CurseAutoResist(this, Inventory, GetComponent<StatusEffectController>());
 
         Stats.OnShieldChanged += HandleShieldChanged;
         Inventory.Changed += SendInventorySync;
@@ -129,6 +131,12 @@ public class PlayerFSM : Entity, IPlayerObj, IHealable, IShieldable, IWorldRPC
         //ID = id;
         //PrefabId = prefabId;
         SetOwner(Owner);
+    }
+
+    // 저주가 걸리기 직전에 맞는 저항 포션이 있으면 자동으로 쓴다. 소유자 컴퓨터에서만 호출된다
+    protected override void OnBeforeRegisterStatusEffect(StatusEffectType seType, int count)
+    {
+        AutoResist?.TryUseFor(seType, count);
     }
 
     // ActorNumber 가져오기
