@@ -130,7 +130,7 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
     {
         int damage = MaxHp;
         TakeDamage(damage);
-    }
+    }   
 
     [ContextMenu("10씩 데미지 입히기")]
     public virtual void Take10Damage()

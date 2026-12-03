@@ -3099,14 +3099,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5303201326634462651, guid: 221cbd062027e08468fdef6714abb672, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5303201326634462651, guid: 221cbd062027e08468fdef6714abb672, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1138000660170061026, guid: 221cbd062027e08468fdef6714abb672, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -3132,6 +3124,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4765722660088837187, guid: 221cbd062027e08468fdef6714abb672, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5303201326634462651, guid: 221cbd062027e08468fdef6714abb672, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5303201326634462651, guid: 221cbd062027e08468fdef6714abb672, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -7261,6 +7261,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1733480430
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 336385149653259482, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_Name
+      value: BossHPManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.26485
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.77
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8.95344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378898140203125492, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cc3ef4c1c545b494d91d313e72bbfa5f, type: 3}
 --- !u!1 &1735984680
 GameObject:
   m_ObjectHideFlags: 0
@@ -9550,6 +9607,7 @@ SceneRoots:
   - {fileID: 1026496176}
   - {fileID: 1329125103}
   - {fileID: 1975013536}
+  - {fileID: 1733480430}
   - {fileID: 133106728}
   - {fileID: 363368492}
   - {fileID: 1614476836}
