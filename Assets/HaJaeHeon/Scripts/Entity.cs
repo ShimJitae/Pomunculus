@@ -46,6 +46,7 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
 
     protected int currentHp;
 
+    public virtual int MaxHp => so != null ? so.GetMaxHp() : 0;
     public int CurrentHp
     {
         get
@@ -54,7 +55,7 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
         }
         protected set
         {
-            currentHp = Mathf.Clamp(value, 0, so.GetMaxHp());
+            currentHp = Mathf.Clamp(value, 0, MaxHp);
         }
     }
 
@@ -127,9 +128,9 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
     [ContextMenu("사망 시키기")]
     public virtual void KillEntity()
     {
-        int damage = so.GetMaxHp();
+        int damage = MaxHp;
         TakeDamage(damage);
-    }
+    }   
 
     [ContextMenu("10씩 데미지 입히기")]
     public virtual void Take10Damage()

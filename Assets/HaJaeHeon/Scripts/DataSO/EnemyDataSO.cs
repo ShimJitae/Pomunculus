@@ -18,8 +18,6 @@ public enum Monster_Zone
 [CreateAssetMenu(fileName = "EnemyDataSO", menuName = "Scriptable Objects/EnemyDataSO")]
 public class EnemyDataSO : EntityDataSO
 {
-    //[SerializeField] private int hp;
-
     [Header("시트 정보")]
     [SerializeField] private int monster_id;
     [SerializeField] private string monster_name;
@@ -52,48 +50,15 @@ public class EnemyDataSO : EntityDataSO
     public int DropItemCount => dropItemCount;
     public int DropItemAmount => dropItemAmount;
 
-    public int GetEnemyId()
-    {
-        return monster_id;
-    }
+    public bool IsBoss => kind == Monster_Kind.Boss;     // 보스인지 확인하는 값
 
-    public int GetDropId()
-    {
-        return drop_id;
-    }
-
-    public string GetDropName()
-    {
-        return drop_name;
-    }
-
-    public GameObject GetEnemyPrefab()
-    {
-        return enemyPrefab;
-    }
-
-    public BehaviorGraph GetBehaviorGraph()
-    {
-        return behaviourGraph;
-    }
-
-    public float GetDetectRange()
-    {
-        return detectRange;
-    }
-
-    public float GetAttackRange()
-    {
-        return attackRange;
-    }
-
-    public int GetAtk()
-    {
-        return atk;
-    }
-
-    public EnemyPatternDataSO GetNormalAttackPattern()
-    {
-        return normalAttackPattern;
-    }
+    public int GetEnemyId() => monster_id;
+    public int GetDropId() => drop_id;
+    public string GetDropName() => drop_name;
+    public GameObject GetEnemyPrefab() => enemyPrefab;
+    public BehaviorGraph GetBehaviorGraph() => behaviourGraph;
+    public float GetDetectRange() => detectRange;
+    public float GetAttackRange() => attackRange;
+    public int GetAtk() => atk;
+    public EnemyPatternDataSO GetNormalAttackPattern() => normalAttackPattern;
 }
