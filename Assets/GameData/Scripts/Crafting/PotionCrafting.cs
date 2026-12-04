@@ -131,19 +131,14 @@ namespace Pomunculus.Items
             {
                 if (potion == null || potion.Id == EmptyBottleId)
                     continue;
-
                 if (!SameElement(physicsElement, potion.PhysicsElement))
                     continue;
-
                 if (!SameElement(fireElement, potion.FireElement))
                     continue;
-
                 if (!SameElement(coldElement, potion.ColdElement))
                     continue;
-
                 if (!SameElement(windElement, potion.WindElement))
                     continue;
-
                 return potion;
             }
             return null;
