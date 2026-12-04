@@ -46,6 +46,7 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
 
     protected int currentHp;
 
+    public virtual int MaxHp => so != null ? so.GetMaxHp() : 0;
     public int CurrentHp
     {
         get
@@ -54,7 +55,7 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
         }
         protected set
         {
-            currentHp = Mathf.Clamp(value, 0, so.GetMaxHp());
+            currentHp = Mathf.Clamp(value, 0, MaxHp);
         }
     }
 
@@ -127,9 +128,9 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
     [ContextMenu("사망 시키기")]
     public virtual void KillEntity()
     {
-        int damage = so.GetMaxHp();
+        int damage = MaxHp;
         TakeDamage(damage);
-    }
+    }   
 
     [ContextMenu("10씩 데미지 입히기")]
     public virtual void Take10Damage()
@@ -163,6 +164,8 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
             return;
         }
 
+        OnBeforeRegisterStatusEffect(seType, count);
+
         // 네트워크 대상이 아닌 Entity는 로컬에만 적용
         if (this is not IWorldRPC rpc)
         {
@@ -175,6 +178,11 @@ public class Entity : MonoBehaviour, IWorldObj, IDamageable
         packet.Write((int)seType);
         packet.Write(count);
         rpc.SendRPC(packet, WorldRPCTarget.All);   // 나도 하위 ReceiveRPC를 거쳐 적용됨
+    }
+
+    // 결정권자 컴퓨터에서 상태를 전송하기 직전에 호출된다. 플레이어가 저주 직전에 저항 포션을 자동으로 쓸 때 사용한다
+    protected virtual void OnBeforeRegisterStatusEffect(StatusEffectType seType, int count)
+    {
     }
 
     /// <summary>하위 ReceiveRPC의 RegisterStatusEffect case에서 호출한다. 첫 바이트는 읽은 뒤다.</summary>

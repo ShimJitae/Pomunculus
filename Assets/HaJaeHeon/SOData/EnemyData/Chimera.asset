@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864150b1474b29c46b25acae04f4cdbc, type: 3}
   m_Name: Chimera
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSO
-  hp: 444
-  maxHp: 444
+  hp: 650
+  maxHp: 650
   moveSpeed: 4
   monster_id: 42002
   monster_name: "\uD0A4\uBA54\uB77C"
@@ -25,10 +25,12 @@ MonoBehaviour:
   drop_id: 25038
   drop_name: "\uD569\uC131\uD45C\uBCF8"
   behaviour: "\uBAB8\uBD80\uB9BC, \uC801\uAC1C\uC2EC, \uC7AC\uC0DD"
-  detectRange: 4
+  detectRange: 10
   attackRange: 2.5
   behaviourGraph: {fileID: -8369483795943858381, guid: 548c8a7dfd53fe743900d6e6d4467ff2, type: 2}
   enemyPrefab: {fileID: 4819749472615531902, guid: 4a6a028ecbad264419aa48fdc8a34f60, type: 3}
   normalAttackPattern: {fileID: 11400000, guid: c48c1d01f1343af4aaa5e976f1742420, type: 2}
+  dropItemCount: 3
+  dropItemAmount: 2
   groggySound: {fileID: 11400000, guid: c96e948e506ef93408cac04f5e968fe7, type: 2}
   dieSound: {fileID: 11400000, guid: becfa1828cf85a54aa170ed57355315a, type: 2}

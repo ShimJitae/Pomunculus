@@ -24,7 +24,7 @@ public class SkillParticlePool : SingletonBehavior<SkillParticlePool>
             instances.Add(CreateInstance(particlePrefab));
     }
 
-    public void Spawn(GameObject particlePrefab, Vector3 spawnPosition, Quaternion spawnRotation, Vector3 spawnScale)
+    public GameObject Spawn(GameObject particlePrefab, Vector3 spawnPosition, Quaternion spawnRotation, Vector3 spawnScale)
     {
         List<GameObject> instances = GetInstanceList(particlePrefab);
         GameObject spawnInstance = null;
@@ -48,6 +48,8 @@ public class SkillParticlePool : SingletonBehavior<SkillParticlePool>
         spawnInstance.transform.SetPositionAndRotation(spawnPosition, spawnRotation);
         spawnInstance.transform.localScale = spawnScale;
         spawnInstance.SetActive(true);
+
+        return spawnInstance;
     }
 
     private List<GameObject> GetInstanceList(GameObject particlePrefab)

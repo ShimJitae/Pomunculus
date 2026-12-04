@@ -12,24 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864150b1474b29c46b25acae04f4cdbc, type: 3}
   m_Name: Slime
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSO
-  hp: 50
-  maxHp: 50
-  moveSpeed: 0.5
+  hp: 60
+  maxHp: 60
+  moveSpeed: 1.5
   monster_id: 40004
   monster_name: "\uC2AC\uB77C\uC784"
   kind: 0
   atk: 8
-  speed: 0.5
+  speed: 1.5
   zone_id: 2
   zone_name: "\uB3C5\uB2AA"
   drop_id: 25035
   drop_name: "\uC2AC\uB77C\uC784\uC758 \uD575"
   behaviour: "\uC810\uC561 \uACF5\uACA9, \uB2AA \uC7AC\uC0DD / \uD2B9\uC131: \uB290\uB9B0
     \uC774\uB3D9"
-  detectRange: 4
+  detectRange: 5
   attackRange: 2.5
   behaviourGraph: {fileID: -8369483795943858381, guid: 548c8a7dfd53fe743900d6e6d4467ff2, type: 2}
   enemyPrefab: {fileID: 4819749472615531902, guid: 892bc01ad9861ae4eb56f3e45f34cb1f, type: 3}
   normalAttackPattern: {fileID: 11400000, guid: 4fa468c60d1fd6746a1672e5395115e0, type: 2}
+  dropItemCount: 3
+  dropItemAmount: 2
   groggySound: {fileID: 11400000, guid: 9b33838a74bf4364789c88fd0efe0ce8, type: 2}
   dieSound: {fileID: 11400000, guid: 310079d4fa1bf5745b3735592896929f, type: 2}

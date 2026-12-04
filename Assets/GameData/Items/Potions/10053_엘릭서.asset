@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10053_\uC5D8\uB9AD\uC11C"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10053
+  ItemName: "\uC5D8\uB9AD\uC11C"
+  Description: "\uC138 \uBCF4\uC2A4\uC758 \uD798\uC744 \uB2F4\uC740 \uAD81\uADF9\uC758
+    \uD3EC\uC158."
+  Details: "\uCC29\uD0C4 1.5\uCD08 \uB4A4 \uBC18\uACBD 6m\uC5D0\uC11C \uD130\uC9D1\uB2C8\uB2E4.\n\uC801:
+    \uCDE8\uC57D 5\uC911\uCCA9, \uD654\uC0C1 8\uC911\uCCA9, \uB3C5 8\uC911\uCCA9\uC744
+    \uBD80\uC5EC\uD558\uACE0 \uC5BC\uB9B0 \uB4A4 100\uC758 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4.\n\uC790\uC2E0\uACFC
+    \uC544\uAD70: \uCCB4\uB825\uC744 100 \uD68C\uBCF5\uD558\uACE0 2\uCD08 \uB3D9\uC548
+    \uBB34\uC801\uC774 \uB418\uBA70, \uC5F4\uAE30\xB7\uD639\uD55C\xB7\uC9C8\uBCD1
+    \uC800\uD56D\uC744 \uAC01\uAC01 5\uC911\uCCA9 \uC5BB\uC2B5\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: 7e8202afd2ca2c945b12feea000443c8, type: 3}
+  PhysicsElement: 4
+  FireElement: 11
+  ColdElement: 11
+  WindElement: 4
+  pickupPrefab: {fileID: 3321244018119135130, guid: 09dc13bf145f569489e0d995757bdec7, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: 3084af7b58d1238acd1804df1842b3ef, type: 3}
+  impactEffectPrefab: {fileID: 6917497532915141157, guid: 45615cdc497f27d409ced385e9445388, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 3f8f4fa4b38c3ad4eaf64ce629a69665, type: 2}
+  effects:
+  - rid: 3760827426074525939
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525939
+      type: {class: DelayedBurstPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        markerPrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
+        radius: 6
+        delay: 1.5
+        burstEffectPrefab: {fileID: 7265638831959287281, guid: ca6f15459c4ff1d4e9b7c6e5547e61f0, type: 3}
+        burstEffectLifetime: 3
+        burstSound: {fileID: 11400000, guid: e7f013942a150ac4ab27d31856d64991, type: 2}
+        burstEffects:
+        - rid: 3760827426074525940
+        - rid: 3760827426074525941
+        - rid: 3760827426074525942
+        - rid: 3760827426074525943
+        - rid: 3760827426074525944
+        - rid: 3760827426074525945
+        - rid: 3760827426074525946
+        - rid: 3760827426074525947
+        - rid: 3760827426074525948
+        - rid: 3760827426074525949
+    - rid: 3760827426074525940
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 9
+        stackCount: 5
+    - rid: 3760827426074525941
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 1
+        stackCount: 8
+    - rid: 3760827426074525942
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 3
+        stackCount: 8
+    - rid: 3760827426074525943
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 7
+        stackCount: 1
+    - rid: 3760827426074525944
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 100
+    - rid: 3760827426074525945
+      type: {class: HealPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        amount: 100
+    - rid: 3760827426074525946
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        statusType: 24
+        stackCount: 1
+    - rid: 3760827426074525947
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        statusType: 20
+        stackCount: 5
+    - rid: 3760827426074525948
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        statusType: 21
+        stackCount: 5
+    - rid: 3760827426074525949
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        statusType: 22
+        stackCount: 5

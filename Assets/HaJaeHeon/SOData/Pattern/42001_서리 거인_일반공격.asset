@@ -17,23 +17,23 @@ MonoBehaviour:
   monsterId: 42001
   patternName: "\uC11C\uB9AC \uAC70\uC778_\uC77C\uBC18\uACF5\uACA9"
   skillEffect: 0
-  telegraph: 0.9
-  value: 40
-  recovery: 1.4
+  telegraph: 0.6
+  value: 26
+  recovery: 1.3
   interval: 4
-  patternWeight: 1
+  patternWeight: 3
   animatorTrigger: 0
-  useRange: 5
+  useRange: 4.8
   attackArea:
     shape: 2
     anchor: 0
     radius: 5.6
-    angle: 123
+    angle: 110
     width: 0
     length: 0
     offset: {x: 0, y: 0, z: 0}
   skillParticle: {fileID: 0}
-  hitParticle: {fileID: 0}
+  hitParticle: {fileID: 1334071670866236, guid: 2d5a82f7b756bd747995a97c85ffb8c4, type: 3}
   skillParticleOffset: {x: 0, y: 0, z: 0}
   skillParticleRotation: {x: 0, y: 0, z: 0}
   scaleSkillParticleWithArea: 1
@@ -45,3 +45,4 @@ MonoBehaviour:
     \uD589\uB3D9 \uC790\uB8CC\uB97C \uC0AC\uC6A9\uD55C\uB2E4. \uC2DC\uAC04 \uAC12\uC740
     \uCD08\uAE30 \uC870\uC815\uAC12\uC774\uBA70 \uC2E4\uC81C \uACF5\uACA9 \uB3D9\uC791\uC5D0
     \uB9DE\uCDB0 \uC870\uC815\uD55C\uB2E4."
+  canBeParried: 1

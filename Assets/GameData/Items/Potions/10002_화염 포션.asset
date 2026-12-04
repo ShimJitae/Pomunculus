@@ -21,7 +21,9 @@ MonoBehaviour:
     \uB3D9\uC548 \uD654\uC0C1 {burnStacks}\uC911\uCCA9\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4.\n\uD654\uC0C1\uC740
     \uCD5C\uCD08 \uC801\uC6A9 \uC989\uC2DC \uD53C\uD574\uB97C \uC8FC\uBA70, \uC774\uD6C4
     {burnInterval}\uCD08\uB9C8\uB2E4 \uC911\uCCA9\uB2F9 {burnDamage}\uC758 \uD53C\uD574\uB97C
-    \uC90D\uB2C8\uB2E4."
+    \uC90D\uB2C8\uB2E4.\n\uCC29\uD0C4 \uC9C0\uC810\uC5D0 \uBC18\uACBD {zoneRadius}m
+    \uBD88\uAE38\uC774 4\uCD08 \uB3D9\uC548 \uB0A8\uC544, 1\uCD08\uB9C8\uB2E4 \uC548\uC758
+    \uC801\uC5D0\uAC8C \uD654\uC0C1 1\uC911\uCCA9\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: 549bfe649b0bc1547acb743624a2fb3f, type: 3}
   PhysicsElement: 0
   FireElement: 4
@@ -29,20 +31,51 @@ MonoBehaviour:
   WindElement: 0
   pickupPrefab: {fileID: 3321244018119135130, guid: 8de01dcc00906704e9f88ab47c16f33b, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: cff4350c347ee7142a6a5918ff9a1bd8, type: 3}
+  impactEffectPrefab: {fileID: 4775763612520068232, guid: c015dfe9b30c40d4cbac44307dd00a9c, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 3ac8625c6ee47b14f9fbb9e234db37a9, type: 2}
   effects:
-  - rid: 3760826951661256786
-  - rid: 3760827132846276717
+  - rid: 3760827426074525987
+  - rid: 3760827426074525988
+  - rid: 3760827426074525989
   references:
     version: 2
     RefIds:
-    - rid: 3760826951661256786
+    - rid: 2948371239048052817
       type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
       data:
-        affectedTargets: -1
-        amount: 15
-    - rid: 3760827132846276717
+        affectedTargets: 2
+        amount: 10
+    - rid: 3760827426074525987
       type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: -1
         statusType: 1
-        stackCount: 3
+        stackCount: 2
+    - rid: 3760827426074525988
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        amount: 15
+    - rid: 3760827426074525989
+      type: {class: ZonePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+        zonePrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
+        radius: 3
+        duration: 4
+        tickInterval: 1
+        zoneEffectPrefab: {fileID: 8441232762632850720, guid: ec1729e7fcc1b894885845ae56c52d63, type: 3}
+        zoneLoopSound: {fileID: 0}
+        tickEffects:
+        - rid: 3760827426074525990
+        - rid: 2948371239048052817
+    - rid: 3760827426074525990
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 1
+        stackCount: 1

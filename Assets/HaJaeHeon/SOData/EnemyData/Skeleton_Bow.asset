@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSO
   hp: 70
   maxHp: 70
-  moveSpeed: 3
+  moveSpeed: 2.8
   monster_id: 40010
   monster_name: "\uC2A4\uCF08\uB808\uD1A4 \uD65C"
   kind: 0
   atk: 12
-  speed: 3
+  speed: 2.8
   zone_id: 3
   zone_name: "\uC6A9\uC554\uC9C0\uB300"
   drop_id: 25039
@@ -30,5 +30,7 @@ MonoBehaviour:
   behaviourGraph: {fileID: -8369483795943858381, guid: 548c8a7dfd53fe743900d6e6d4467ff2, type: 2}
   enemyPrefab: {fileID: 6429087806185208896, guid: 640bf9390b4fc3b40ad77662d51cd6a1, type: 3}
   normalAttackPattern: {fileID: 11400000, guid: 6f9ab950f0e1f454e827d01de80d8076, type: 2}
+  dropItemCount: 3
+  dropItemAmount: 2
   groggySound: {fileID: 11400000, guid: 96a62a55f60835e4f952ffdef309309d, type: 2}
   dieSound: {fileID: 11400000, guid: 7377e993c08f2ca4a87a96d46cde8c4a, type: 2}

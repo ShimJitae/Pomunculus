@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10028_\uCC2C\uBC14\uB78C \uD3EC\uC158"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10028
+  ItemName: "\uCC2C\uBC14\uB78C \uD3EC\uC158"
+  Description: "\uCC28\uAC00\uC6B4 \uBC14\uB78C\uC73C\uB85C \uB0C9\uAE30 \uBD80\uC5EC."
+  Details: "\uBA85\uC911\uD55C \uC801\uC5D0\uAC8C {chillDuration}\uCD08 \uB3D9\uC548
+    \uB0C9\uAE30 {chillStacks}\uC911\uCCA9\uC744 \uBD80\uC5EC\uD558\uACE0 {damage}\uC758
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4.\n\uB0C9\uAE30 1\uC911\uCCA9\uB9C8\uB2E4
+    \uC774\uB3D9\uC18D\uB3C4\uAC00 {chillSlow}% \uAC10\uC18C\uD569\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: 1656461d8aa720246a7c6150624be5c1, type: 3}
+  PhysicsElement: 0
+  FireElement: 0
+  ColdElement: 2
+  WindElement: 0
+  pickupPrefab: {fileID: 3321244018119135130, guid: d63a9b36435596b46b85ced9554c807b, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: 4f9823961c1dc037f2b4c8116670d37a, type: 3}
+  impactEffectPrefab: {fileID: 4920373970753399486, guid: db2421567fca4e54480cc31f208ff975, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: 1f91904c6677fa94c8887cb2b3ac5619, type: 2}
+  effects:
+  - rid: 3760827426074525896
+  - rid: 3760827426074525897
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525896
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        statusType: 2
+        stackCount: 1
+    - rid: 3760827426074525897
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        amount: 8

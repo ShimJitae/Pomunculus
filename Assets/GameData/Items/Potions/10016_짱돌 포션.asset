@@ -14,12 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
   Id: 10016
   ItemName: "\uC9F1\uB3CC \uD3EC\uC158"
-  Description: "\uC801\uC5D0\uAC8C \uCDA9\uACA9 \uD53C\uD574. \uC790\uC2E0\uACFC
-    \uC544\uAD70\uC5D0\uAC8C\uB294 \uC7A0\uC2DC \uBCF4\uD638\uB9C9 \uBD80\uC5EC."
+  Description: "\uC801\uC5D0\uAC8C \uCDA9\uACA9 \uD53C\uD574\uB97C \uC8FC\uACE0 \uBC00\uC5B4\uB0C4."
   Details: "\uC801\uC5D0\uAC8C \uBA85\uC911\uD558\uBA74 {damage}\uC758 \uD53C\uD574\uB97C
-    \uC90D\uB2C8\uB2E4.\n\uC790\uC2E0\uACFC \uC544\uAD70\uC5D0\uAC8C\uB294 {shieldDuration}\uCD08
-    \uB3D9\uC548 {shieldAmount}\uC758 \uD53C\uD574\uB97C \uD761\uC218\uD558\uB294
-    \uBCF4\uD638\uB9C9\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+    \uC8FC\uACE0 3m \uBC00\uC5B4\uB0C5\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: 7319a1328c871f04697ff6449c3ef2a6, type: 3}
   PhysicsElement: 4
   FireElement: 0
@@ -27,20 +24,32 @@ MonoBehaviour:
   WindElement: 0
   pickupPrefab: {fileID: 3321244018119135130, guid: ed2e712e7145c3641a8c242cc8e92541, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: a89acdec79638767078903e17a80f554, type: 3}
+  impactEffectPrefab: {fileID: 2167128025445411651, guid: f51ef47c3c2f145468e011c8c1cb3aa9, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: fd2089623466d494e967aecf7a52611d, type: 2}
   effects:
-  - rid: 3760827132846276721
-  - rid: 3760827178736681044
+  - rid: 3760827426074525962
+  - rid: 3760827426074525963
   references:
     version: 2
     RefIds:
-    - rid: 3760827132846276721
+    - rid: 3760827426074525962
+      type: {class: KnockbackPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 2
+        distance: 3
+        duration: 0.25
+        affectPickups: 0
+        affectPickupsAfterBurst: 0
+        pickupRadius: 2
+        pickupLayers:
+          serializedVersion: 2
+          m_Bits: 768
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 64
+    - rid: 3760827426074525963
       type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: 2
-        amount: 30
-    - rid: 3760827178736681044
-      type: {class: ShieldPotionEffect, ns: , asm: Assembly-CSharp}
-      data:
-        affectedTargets: 5
-        amount: 15
-        duration: 5
+        amount: 45

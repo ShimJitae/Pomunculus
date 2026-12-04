@@ -4,7 +4,7 @@ namespace Pomunculus.Items
 {
     public class PotionLoadout
     {
-        public const int SlotCount = 3;
+        public const int SlotCount = 4;
         public const int EmptySlotId = -1;
 
         private readonly PotionData[] slots = new PotionData[SlotCount];

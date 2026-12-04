@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864150b1474b29c46b25acae04f4cdbc, type: 3}
   m_Name: LavaDragon
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSO
-  hp: 130
-  maxHp: 130
+  hp: 140
+  maxHp: 140
   moveSpeed: 0
   monster_id: 40009
   monster_name: "\uC6A9\uC554\uD1A0\uB8E1"
@@ -25,10 +25,12 @@ MonoBehaviour:
   drop_id: 0
   drop_name: 
   behaviour: "\uBD88\uB369\uC774 \uBC1C\uC0AC, \uC7A0\uBCF5"
-  detectRange: 5
+  detectRange: 9
   attackRange: 2.5
   behaviourGraph: {fileID: -8369483795943858381, guid: 548c8a7dfd53fe743900d6e6d4467ff2, type: 2}
   enemyPrefab: {fileID: 595553454976677703, guid: ab383dfdea65b9747bc48a8520e07789, type: 3}
   normalAttackPattern: {fileID: 11400000, guid: 72c23a0fa8f3b424da7a0c06c39da427, type: 2}
+  dropItemCount: 3
+  dropItemAmount: 2
   groggySound: {fileID: 11400000, guid: c80c953b196be404583beada95018eee, type: 2}
   dieSound: {fileID: 11400000, guid: 4272a296837f4144295988671cf007a3, type: 2}

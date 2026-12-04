@@ -16,18 +16,19 @@ MonoBehaviour:
   monsterName: "\uC8FC\uC2DC\uC790"
   monsterId: 41001
   patternName: "\uC8FC\uC2DC\uC790_\uC800\uC8FC \uC751\uC2DC"
-  telegraph: 2
+  skillEffect: 2
+  telegraph: 1
   value: 10
-  recovery: 1.5
+  recovery: 1.6
   interval: 10
   patternWeight: 1
   animatorTrigger: 0
-  useRange: 7.5
+  useRange: 7
   attackArea:
     shape: 2
     anchor: 0
-    radius: 8
-    angle: 100
+    radius: 7.5
+    angle: 90
     width: 0
     length: 0
     offset: {x: 0, y: 0, z: 0}
@@ -40,3 +41,4 @@ MonoBehaviour:
   attackSound: {fileID: 11400000, guid: 85fbf8f75cc5fa745bc07179749eb570, type: 2}
   note: "\uD50C\uB808\uC774\uC5B4\uB97C \uBC1C\uACAC\uD558\uBA74 \uBC14\uB77C\uBCF4\uBA70
     \uC800\uC8FC\uB97C \uAC74\uB2E4"
+  canBeParried: 1

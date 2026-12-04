@@ -14,45 +14,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
   Id: 10010
   ItemName: "\uBC88\uAC1C \uD3EC\uC158"
-  Description: "\uBA85\uC911 \uD53C\uD574\uC640 \uCC29\uD0C4 \uC9C0\uC810 \uC8FC\uBCC0\uC758
-    \uCD94\uAC00 \uBC94\uC704 \uD53C\uD574. \uBAA8\uC5EC \uC788\uB294 \uC801\uC5D0\uAC8C
-    \uD6A8\uACFC\uC801."
+  Description: "\uBA85\uC911 \uD53C\uD574\uB97C \uC8FC\uACE0 \uC7A0\uC2DC \uB4A4
+    \uC8FC\uBCC0\uC5D0 \uBCBC\uB77D\uC774 \uB5A8\uC5B4\uC9D0. \uBAA8\uC5EC \uC788\uB294
+    \uC801\uC5D0\uAC8C \uD6A8\uACFC\uC801."
   Details: "\uBA85\uC911 \uC2DC {damage}\uC758 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4.\n\uCC29\uD0C4
-    \uC9C0\uC810 \uC8FC\uBCC0 \uBC18\uACBD {zoneRadius}m\uC5D0 {zoneDamage}\uC758
-    \uCD94\uAC00 \uD53C\uD574\uB97C \uAC00\uD569\uB2C8\uB2E4."
+    1\uCD08 \uB4A4 \uBC18\uACBD 5m\uC5D0 \uBCBC\uB77D\uC774 \uB5A8\uC5B4\uC838 50\uC758
+    \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: 0874ebe1108e7fe4dbe2e8cb015a86a6, type: 3}
-  PhysicsElement: 2
+  PhysicsElement: 3
   FireElement: 0
-  ColdElement: 0
-  WindElement: 2
+  ColdElement: 1
+  WindElement: 3
   pickupPrefab: {fileID: 3321244018119135130, guid: d457cf88dc5085a81896082caa96a404, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: b79f8f46e34d37ce95d4d976bbfed26d, type: 3}
+  impactEffectPrefab: {fileID: 349210950219109377, guid: 71e64752306dd4a428b73910ca4211c9, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: d8246f4ceeba56a4fb0be6d7122df1a4, type: 2}
   effects:
-  - rid: 3760827200000000001
-  - rid: 3760827200000000002
+  - rid: 3760827426074525982
+  - rid: 3760827426074525993
   references:
     version: 2
     RefIds:
-    - rid: 3760827200000000001
+    - rid: 3760827426074525982
       type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: -1
-        amount: 20
-    - rid: 3760827200000000002
-      type: {class: ZonePotionEffect, ns: , asm: Assembly-CSharp}
+        amount: 10
+    - rid: 3760827426074525984
+      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: -1
+        amount: 50
+    - rid: 3760827426074525993
+      type: {class: DelayedBurstPotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: -1
         groundLayers:
           serializedVersion: 2
           m_Bits: 64
-        zonePrefab: {fileID: 0}
+        markerPrefab: {fileID: 1517372964487785447, guid: 58644de2e8e800f499cf2b9f66437dac, type: 3}
         radius: 5
-        duration: 1
-        tickInterval: 1
-        tickEffects:
-        - rid: 3760827200000000003
-    - rid: 3760827200000000003
-      type: {class: DamagePotionEffect, ns: , asm: Assembly-CSharp}
-      data:
-        affectedTargets: -1
-        amount: 30
+        delay: 1
+        burstEffectPrefab: {fileID: 1741416122062216274, guid: 5174b895ddad34b49b718f1064c2c466, type: 3}
+        burstEffectLifetime: 3
+        burstSound: {fileID: 11400000, guid: 14f1b0475c8b9b84c85062df0ce2ecfd, type: 2}
+        burstEffects:
+        - rid: 3760827426074525984

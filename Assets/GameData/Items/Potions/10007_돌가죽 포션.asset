@@ -21,20 +21,23 @@ MonoBehaviour:
     \uD53C\uD574\uB97C \uBC1B\uC73C\uBA74 \uAC10\uC18C\uD558\uBA70, \uC9C0\uC18D\uC2DC\uAC04\uC774
     \uB05D\uB098\uBA74 \uC0AC\uB77C\uC9D1\uB2C8\uB2E4."
   Icon: {fileID: 21300000, guid: b9b140ada129c10408f200e3982f0b99, type: 3}
-  PhysicsElement: 4
+  PhysicsElement: 1
   FireElement: 0
   ColdElement: 1
   WindElement: 0
   pickupPrefab: {fileID: 3321244018119135130, guid: e3315645994cf655ac5d2fa3530b2d33, type: 3}
   projectilePrefab: {fileID: 6398676829056186882, guid: f70214b1d2221d99b35aa4b378af3e80, type: 3}
+  impactEffectPrefab: {fileID: 8618886541462203100, guid: ac5f7d52e7752624cac9e0419cd36df3, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: deeea3f9236aebc40adf96d022ab9499, type: 2}
   effects:
-  - rid: 3760827132846276725
+  - rid: 3760827426074525964
   references:
     version: 2
     RefIds:
-    - rid: 3760827132846276725
+    - rid: 3760827426074525964
       type: {class: ShieldPotionEffect, ns: , asm: Assembly-CSharp}
       data:
         affectedTargets: -1
-        amount: 30
+        amount: 15
         duration: 10

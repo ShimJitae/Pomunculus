@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3694866bf932c8a4bb919bc39b77c2ab, type: 3}
+  m_Name: "10030_\uC0B0\uB4E4\uBC14\uB78C \uD3EC\uC158"
+  m_EditorClassIdentifier: Assembly-CSharp::Pomunculus.Items.PotionData
+  Id: 10030
+  ItemName: "\uC0B0\uB4E4\uBC14\uB78C \uD3EC\uC158"
+  Description: "\uAC00\uBCBC\uC6B4 \uBC14\uB78C\uC73C\uB85C \uC774\uB3D9\uC18D\uB3C4
+    \uC99D\uAC00."
+  Details: "\uC790\uC2E0\uACFC \uC544\uAD70\uC5D0\uAC8C {hasteDuration}\uCD08 \uB3D9\uC548
+    \uC774\uB3D9\uC18D\uB3C4\uB97C \uC911\uCCA9\uB2F9 {hasteSpeed}% \uB192\uC774\uB294
+    \uD6A8\uACFC\uB97C {hasteStacks}\uC911\uCCA9 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  Icon: {fileID: 21300000, guid: 0474785d9a6d90442afc089b78a4c216, type: 3}
+  PhysicsElement: 0
+  FireElement: 0
+  ColdElement: 0
+  WindElement: 2
+  pickupPrefab: {fileID: 3321244018119135130, guid: 57a1df50d457b407bdb7ff5d2a12524f, type: 3}
+  projectilePrefab: {fileID: 6398676829056186882, guid: 5f3122573839284b4f166ed75cd9647b, type: 3}
+  impactEffectPrefab: {fileID: 6295816152613251332, guid: 7e026544fa8b20647b45f92c1bebeea7, type: 3}
+  impactEffectLifetime: 2
+  impactSound: {fileID: 11400000, guid: e669210dca0fd2445a4be0ac3661ad9c, type: 2}
+  effects:
+  - rid: 3760827426074525965
+  references:
+    version: 2
+    RefIds:
+    - rid: 3760827426074525965
+      type: {class: StatusPotionEffect, ns: , asm: Assembly-CSharp}
+      data:
+        affectedTargets: 5
+        statusType: 18
+        stackCount: 1

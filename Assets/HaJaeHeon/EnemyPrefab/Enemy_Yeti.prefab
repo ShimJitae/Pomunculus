@@ -1115,6 +1115,7 @@ Transform:
   - {fileID: 3472230219829036944}
   - {fileID: 5776336098972416876}
   - {fileID: 3651617377390783553}
+  - {fileID: 822834842209482283}
   m_Father: {fileID: 1656851086706959126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4711196333498009072
@@ -2195,6 +2196,93 @@ Transform:
   - {fileID: 5456598114308059340}
   m_Father: {fileID: 7074308198719468428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &928289700920725952
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4955643024749218638}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.335
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.082
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.233
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_Name
+      value: Snowball
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+--- !u!1 &9177904676449425 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+  m_PrefabInstance: {fileID: 928289700920725952}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &822834842209482283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7ff802d4801369149ae5794faeb84c84, type: 3}
+  m_PrefabInstance: {fileID: 928289700920725952}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8485343091441175452
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2207,9 +2295,21 @@ PrefabInstance:
       propertyPath: so
       value: 
       objectReference: {fileID: 11400000, guid: e70930666ef181a42ac22e42966a7726, type: 2}
+    - target: {fileID: -8780755761280623837, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
+      propertyPath: chaseSpeedMultiplier
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 451304765473268782, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
+      propertyPath: throwOrigin
+      value: 
+      objectReference: {fileID: 822834842209482283}
+    - target: {fileID: 451304765473268782, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
+      propertyPath: heldThrowVisual
+      value: 
+      objectReference: {fileID: 9177904676449425}
     - target: {fileID: 451304765473268782, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
       propertyPath: hitLayers.m_Bits
-      value: 392
+      value: 2184
       objectReference: {fileID: 0}
     - target: {fileID: 1848307129059378724, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
       propertyPath: fitToModelBounds
@@ -2279,6 +2379,15 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: b99270f93ba8ee3478ffb25492d03d83, type: 2}
+    - target: {fileID: 3972964382691556668, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'Spine03'\n\tTransform 'Spine01'\n\tTransform
+        'Body'\n\tTransform 'Spine02'\n\tTransform 'Spine03'\n\tTransform 'Spine01'\n\tTransform
+        'Spine02'\n\tTransform 'Body'\n\tTransform 'Spine03'\n\tTransform 'Spine01'\n\tand
+        more ...\n\tFrom animation clip 'Attack04'\n\tFrom animation clip 'Attack05RPT'"
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

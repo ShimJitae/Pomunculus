@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864150b1474b29c46b25acae04f4cdbc, type: 3}
   m_Name: MainBoss
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSO
-  hp: 1000
-  maxHp: 1000
+  hp: 1200
+  maxHp: 1200
   moveSpeed: 4
   monster_id: 42004
   monster_name: "\uCD5C\uC885 \uBCF4\uC2A4"
@@ -25,10 +25,12 @@ MonoBehaviour:
   drop_id: -1
   drop_name: 
   behaviour: 
-  detectRange: 100
+  detectRange: 20
   attackRange: 3
   behaviourGraph: {fileID: -8369483795943858381, guid: 548c8a7dfd53fe743900d6e6d4467ff2, type: 2}
   enemyPrefab: {fileID: 7327231014083462170, guid: 07a6db7acb8b4ad4cbf5b2b836ea23f5, type: 3}
   normalAttackPattern: {fileID: 11400000, guid: 7d37c335997a677fed526029aaf98ac6, type: 2}
+  dropItemCount: 3
+  dropItemAmount: 2
   groggySound: {fileID: 0}
   dieSound: {fileID: 0}

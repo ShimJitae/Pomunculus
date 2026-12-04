@@ -4673,8 +4673,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4662470218466344}
   - {fileID: 4929873581643144}
@@ -4755,7 +4755,7 @@ ParticleSystem:
       m_RotationOrder: 4
   moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
-  scalingMode: 1
+  scalingMode: 0
   randomSeed: 0
   InitialModule:
     serializedVersion: 3
@@ -4816,7 +4816,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 25
+      scalar: 45
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -4870,7 +4870,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 1, g: 0, b: 0, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -14238,6 +14238,7 @@ GameObject:
   - component: {fileID: 4929873581643144}
   - component: {fileID: 198097287430497664}
   - component: {fileID: 199253968778295878}
+  - component: {fileID: 4813954950309377968}
   m_Layer: 0
   m_Name: FX_Fireball_Shooting_Straight_Trail_01
   m_TagString: Untagged
@@ -14255,8 +14256,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4098676016777950}
   m_Father: {fileID: 4658961821477466}
@@ -18815,6 +18816,36 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &4813954950309377968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723418712243328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e402c71c286aecb4fa837001d76e8142, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  moveType: 0
+  localMoveAxis: {x: 0, y: 0, z: 1}
+  moveSpeed: 25
+  throwDuration: 0.6
+  throwHeight: 2
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 2184
+  blockLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  throwTouchRadius: 0.5
+  projectileVisual: {fileID: 0}
+  projectileEffect: {fileID: 198097287430497664}
+  impactEffect: {fileID: 198452277511786420}
+  extraClearEffects:
+  - {fileID: 198555335796361922}
+  impactSound: {fileID: 11400000, guid: c941fc8b8b55d6c498cbb7c59bfe17f0, type: 2}
 --- !u!1 &1757993591813584
 GameObject:
   m_ObjectHideFlags: 0
@@ -23499,8 +23530,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 4929873581643144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -9804,6 +9804,7 @@ GameObject:
   - component: {fileID: 3152416411068176820}
   - component: {fileID: 7323577348898383891}
   - component: {fileID: 2906592259021893573}
+  - component: {fileID: 3388761449635453291}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -9824,7 +9825,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8022970041873826518}
   - {fileID: 1799047575947480390}
   - {fileID: 2204521892772542149}
   - {fileID: 8279741200638804291}
@@ -14712,6 +14712,33 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &3388761449635453291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611394786570965020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e402c71c286aecb4fa837001d76e8142, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  moveType: 0
+  localMoveAxis: {x: 0, y: 0, z: 1}
+  moveSpeed: 15
+  throwDuration: 0.6
+  throwHeight: 2
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 2184
+  blockLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  throwTouchRadius: 0.5
+  projectileVisual: {fileID: 0}
+  projectileEffect: {fileID: 7323577348898383891}
+  impactEffect: {fileID: 3548261187123233552}
 --- !u!1 &741538340164592730
 GameObject:
   m_ObjectHideFlags: 0
@@ -279676,7 +279703,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8080445062708269087}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -279700,7 +279727,7 @@ Transform:
   - {fileID: 4150348256008362639}
   - {fileID: 4875434342073836080}
   - {fileID: 9045346689584185639}
-  m_Father: {fileID: 3152416411068176820}
+  m_Father: {fileID: 5884545324537531313}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &3548261187123233552
 ParticleSystem:
@@ -284698,6 +284725,7 @@ Transform:
   m_Children:
   - {fileID: 7068947189095322504}
   - {fileID: 3152416411068176820}
+  - {fileID: 8022970041873826518}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &8635581427964316449

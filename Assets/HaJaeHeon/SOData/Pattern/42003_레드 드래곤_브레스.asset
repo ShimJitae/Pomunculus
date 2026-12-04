@@ -16,27 +16,30 @@ MonoBehaviour:
   monsterName: "\uB808\uB4DC \uB4DC\uB798\uACE4"
   monsterId: 42003
   patternName: "\uB808\uB4DC \uB4DC\uB798\uACE4_\uBE0C\uB808\uC2A4"
-  telegraph: 2.5
-  value: 15
-  recovery: 2.5
+  skillEffect: 0
+  telegraph: 1.2
+  value: 20
+  recovery: 2
   interval: 2
-  patternWeight: 1
+  patternWeight: 2
   animatorTrigger: 1
-  useRange: 99
+  useRange: 10
   attackArea:
     shape: 3
     anchor: 0
-    radius: 10
-    angle: 360
+    radius: 0
+    angle: 0
     width: 3
-    length: 15
+    length: 12
     offset: {x: 0, y: 0, z: 0}
   skillParticle: {fileID: 1653619026499950, guid: 4029842e81a447e44bf4df81ea15a6cd, type: 3}
   hitParticle: {fileID: 0}
-  skillParticleOffset: {x: 0, y: 1, z: 3}
+  skillParticleOffset: {x: 0, y: 2, z: 2.5}
   skillParticleRotation: {x: 0, y: 0, z: 0}
   scaleSkillParticleWithArea: 1
+  followCaster: 0
   telegraphSound: {fileID: 11400000, guid: 2e44566fa2efa274e9c60cfc141cbeb0, type: 2}
   attackSound: {fileID: 11400000, guid: 183385f813af65647a98fa916769c988, type: 2}
   note: "\uC77C\uC9C1\uC120\uC73C\uB85C \uD654\uC5FC \uD53C\uD574\uB97C \uC785\uD788\uACE0
     \uD654\uC0C1 \uC0C1\uD0DC\uB97C \uBD80\uC5EC\uD558\uB294 \uBE0C\uB808\uC2A4 \uBC1C\uC0AC"
+  canBeParried: 1

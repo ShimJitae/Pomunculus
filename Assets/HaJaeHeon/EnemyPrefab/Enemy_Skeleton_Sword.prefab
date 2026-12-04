@@ -286,7 +286,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8d48c036a18614841abe61b146d199ba, type: 2}
+  - {fileID: 2100000, guid: bfd95676563b425a973ae4cbd940d5f0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2034,9 +2034,13 @@ PrefabInstance:
       propertyPath: so
       value: 
       objectReference: {fileID: 11400000, guid: 5c6beeacc3335eb4e819bbca1adbafa6, type: 2}
+    - target: {fileID: -8780755761280623837, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
+      propertyPath: chaseSpeedMultiplier
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 451304765473268782, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
       propertyPath: hitLayers.m_Bits
-      value: 392
+      value: 2184
       objectReference: {fileID: 0}
     - target: {fileID: 1848307129059378724, guid: efd4a2762157b0e4c8f0bd0b3163fd66, type: 3}
       propertyPath: fitToModelBounds

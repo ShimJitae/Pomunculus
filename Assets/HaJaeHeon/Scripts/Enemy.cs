@@ -1,5 +1,4 @@
-using NUnit.Framework;
-using Photon.Pun;
+using Pomunculus.Items;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -17,7 +16,7 @@ public class Enemy : Entity, IWorldRPC, IHealable
 
     public event Action<int, int> OnHpChanged; // (현재HP / 최대HP)
 
-    public int MaxHp => so != null ? so.GetMaxHp() : 0;
+    public override int MaxHp => runtimeMaxHp > 0 ? runtimeMaxHp : base.MaxHp;
 
     [SerializeField] private BehaviorGraphAgent behaviorGraphAgent;
     [SerializeField] private GameObject target;
@@ -27,6 +26,7 @@ public class Enemy : Entity, IWorldRPC, IHealable
     [SerializeField] private float chaseSpeedMultiplier = 2f; // 추적 시 이동속도 배율
     [SerializeField] private float parryKnockbackDistance = 2f;    // 패링당했을 때 밀려나는 거리(m)
     [SerializeField] private float parryKnockbackDuration = 0.2f;  // 그 거리를 밀려나는 데 걸리는 시간(초)
+    [SerializeField] private float dropItemSpawnPositionYOffset = 0.5f; // 아이템 드랍 시 y축 위로 여유공간 두고 생성
 
     private bool IsDamageBlock => IsInvincible || CheckDie();
     private NavMeshAgent agent;
@@ -39,6 +39,9 @@ public class Enemy : Entity, IWorldRPC, IHealable
 
     private float groggyHpRatio = 0.5f;
     private bool hasGroggyTriggered;
+
+    private const float HpMultiplierPerAdditionalPlayer = 1.5f;
+    private int runtimeMaxHp;
 
     protected EnemyDataSO EnemySo
     {
@@ -73,7 +76,21 @@ public class Enemy : Entity, IWorldRPC, IHealable
         behaviorGraphAgent.Graph = EnemySo.GetBehaviorGraph();
         behaviorGraphAgent.SetVariableValue("SpawnPosition", movement.SpawnCenter);
 
+        runtimeMaxHp = base.MaxHp;
+
         base.OnEnable();
+
+        if (IsMaster)
+        {
+            int nextMaxHp = CalculateMaxHp(BossHealthScalingManager.PlayerCount);
+            int nextCurrentHp = CalculateCurrentHp(CurrentHp, MaxHp, nextMaxHp);
+
+            runtimeMaxHp = nextMaxHp;
+            CurrentHp = nextCurrentHp;
+        }
+
+        isDie = CurrentHp <= 0;
+
         OnHpChanged?.Invoke(CurrentHp, MaxHp);
 
         ApplyAuthority(IsMaster);
@@ -241,7 +258,17 @@ public class Enemy : Entity, IWorldRPC, IHealable
                 GameObject dropItemPrefab = DataDBManager.Instance.ItemDatabase.GetItemPrefab(dropItemId);
 
                 if (dropItemPrefab != null)
-                    WorldManager.Instance.Spawn(dropItemPrefab.name, FindFreeDropPosition(transform.position + DataDBManager.Instance.ItemDropOffset), Quaternion.identity);
+                {
+                    // 드랍 아이템 중첩 수 변경
+                    dropItemPrefab.GetComponent<MaterialPickup>().SetAmount(EnemySo.DropItemAmount);
+
+                    // 드랍 아이템 갯수만큼 반복 (위치도 조금씩 조정)
+                    for (int i = 0; i < EnemySo.DropItemCount; i++)
+                    {
+                        Vector3 dropPosition = transform.position + DataDBManager.Instance.ItemDropOffset + Vector3.up * (i * dropItemSpawnPositionYOffset);
+                        WorldManager.Instance.Spawn(dropItemPrefab.name, FindFreeDropPosition(dropPosition), Quaternion.identity);
+                    }
+                }
             }
             StartCoroutine(WaitDieAnimation());
         }
@@ -326,24 +353,49 @@ public class Enemy : Entity, IWorldRPC, IHealable
         return EnemySo.GetEnemyId();
     }
 
+    // 데이터 세이브
     public override void SaveData(SaveData saveData)
     {
         SaveData enemyHpData = new SaveData();
         enemyHpData.SetData(CurrentHp);
         saveData.Child["enemyHp"] = enemyHpData;
 
+        SaveData enemyMaxHpData = new SaveData();
+        enemyMaxHpData.SetData(MaxHp);
+        saveData.Child["enemyMaxHp"] = enemyMaxHpData;
+
         base.SaveData(saveData);
     }
 
     // 데이터 로드
-    public override void LoadData(SaveData _data)
+    public override void LoadData(SaveData saveData)
     {
-        base.LoadData(_data);
+        base.LoadData(saveData);
 
-        if (!_data.Child.TryGetValue("enemyHp", out SaveData enemyHpData))
+        if (!saveData.Child.TryGetValue("enemyHp", out SaveData enemyHpData))
             return;
 
-        ApplyHp(enemyHpData.GetData<int>(), false);
+        int savedHp = enemyHpData.GetData<int>();
+        int savedMaxHp = base.MaxHp;
+
+        if (saveData.Child.TryGetValue("enemyMaxHp", out SaveData enemyMaxHpData))
+        {
+            savedMaxHp = enemyMaxHpData.GetData<int>();
+        }
+
+        savedMaxHp = Mathf.Max(1, savedMaxHp);
+
+        if (IsMaster)
+        {
+            runtimeMaxHp = CalculateMaxHp(BossHealthScalingManager.PlayerCount);
+            savedHp = CalculateCurrentHp(savedHp, savedMaxHp, runtimeMaxHp);
+        }
+        else
+        {
+            runtimeMaxHp = savedMaxHp;
+        }
+
+        ApplyHp(savedHp, false);
     }
 
     // 마스터가 넘어갔을 시 그 마스터에게만 동작 권한 넘기기용 함수
@@ -411,6 +463,56 @@ public class Enemy : Entity, IWorldRPC, IHealable
             animator.SetTrigger(parriedTrigger);
     }
 
+
+    // 기본 최대 HP에 방 인원수에 따른 보스 배율을 적용한다.
+    private int CalculateMaxHp(int playerCount)
+    {
+        int baseMaxHp = base.MaxHp;
+
+        if (!EnemySo.IsBoss)
+            return baseMaxHp;
+
+        int additionalPlayerCount = Mathf.Max(0, playerCount - 1);
+        float multiplier = Mathf.Pow(HpMultiplierPerAdditionalPlayer, additionalPlayerCount);
+
+        return Mathf.CeilToInt(baseMaxHp * multiplier);
+    }
+
+    // 최대 HP가 변경되어도 남은 체력 비율을 유지한다.
+    private int CalculateCurrentHp(int previousHp, int previousMaxHp, int nextMaxHp)
+    {
+        if (previousHp <= 0 || previousMaxHp <= 0 || nextMaxHp <= 0)
+            return 0;
+
+        double hpRatio = (double)previousHp / previousMaxHp;
+
+        return Mathf.Clamp((int)Math.Ceiling(hpRatio * nextMaxHp), 1, nextMaxHp);
+    }
+
+    // 방장이 보스의 최대 HP와 현재 HP를 변경하고 다른 플레이어에게 전달한다.
+    public void RefreshHealthForPlayerCount(int playerCount)
+    {
+        if (!IsMaster || !EnemySo.IsBoss || isDie)
+            return;
+
+        int nextMaxHp = CalculateMaxHp(playerCount);
+
+        if (nextMaxHp == MaxHp)
+            return;
+
+        int nextCurrentHp = CalculateCurrentHp(CurrentHp, MaxHp, nextMaxHp);
+
+        runtimeMaxHp = nextMaxHp;
+        CurrentHp = nextCurrentHp;
+
+        OnHpChanged?.Invoke(CurrentHp, MaxHp);
+        SendHpSync(false);
+    }
+
+
+
+
+
     #region 네트워크
     // 방 밖에서는 로컬 실행을 허용하고, 방 안에서는 마스터 클라이언트만 실행 권한을 가진다.
     //private bool IsMaster => !PhotonNetwork.InRoom || PhotonNetwork.IsMasterClient;
@@ -426,14 +528,18 @@ public class Enemy : Entity, IWorldRPC, IHealable
 
 
     // 방장이 확정한 HP를 다른 플레이어에게 전송
-    private void SendHpSync()
+    private void SendHpSync(bool playFeedback = true)
     {
         if (!IsMaster)
             return;
 
         PacketData packet = new();
+
         packet.Write((byte)EnemyRPCType.SyncHp);
+        packet.Write(MaxHp);
         packet.Write(CurrentHp);
+        packet.Write(playFeedback);
+
         this.SendRPC(packet, WorldRPCTarget.Others);   // 확장 메서드라 this. 필요. 방장은 이미 적용했으므로 나머지에게만
     }
 
@@ -493,7 +599,10 @@ public class Enemy : Entity, IWorldRPC, IHealable
         switch (rpcType)
         {
             case EnemyRPCType.SyncHp:
-                ApplyHp(packet.ReadInt(), true);
+                runtimeMaxHp = packet.ReadInt();
+                int receivedHp = packet.ReadInt();
+                bool playFeedback = packet.ReadBool();
+                ApplyHp(receivedHp, playFeedback);
                 break;
             case EnemyRPCType.ShowTelegraph:
                 ReceiveShowTelegraph(packet);
