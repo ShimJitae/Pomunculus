@@ -17,20 +17,20 @@ MonoBehaviour:
   monsterId: 40010
   patternName: "\uC2A4\uCF08\uB808\uD1A4_\uD65C \uC3D8\uAE30"
   skillEffect: 0
-  telegraph: 0.9
-  value: 9
-  recovery: 1.4
+  telegraph: 0.35
+  value: 12
+  recovery: 1
   interval: 2
   patternWeight: 1
   animatorTrigger: 2
-  useRange: 0
+  useRange: 8
   attackArea:
     shape: 3
     anchor: 0
     radius: 0
     angle: 0
-    width: 1
-    length: 8
+    width: 0.8
+    length: 9
     offset: {x: 0, y: 0, z: 0}
   skillParticle: {fileID: 5553961212022900120, guid: c4edb53d61da7ed4c8e0b6cb50602d17, type: 3}
   hitParticle: {fileID: 0}
