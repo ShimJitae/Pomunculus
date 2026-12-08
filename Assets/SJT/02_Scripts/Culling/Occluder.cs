@@ -5,7 +5,7 @@ using UnityEngine;
 /// 카메라와 플레이어 사이를 가릴 수 있는 장애물. OccluderDetector가 가린다고 알려주면
 /// 투명 머티리얼로 바꾼 뒤 알파를 서서히 낮추고, 벗어나면 다시 올려 원본 머티리얼로 되돌린다.
 /// 평소에는 꺼져 있고 페이드하는 동안만 Update가 돈다.
-/// 가림 판정 2단계(정밀 판정)에서는 이 물체의 콜라이더에 레이가 맞는지로 실제 가림을 확정한다.
+/// 콜라이더들을 감싼 AABB로 후보를 고르고, 각 콜라이더 형상과 절두체의 교차를 확인한다.
 /// </summary>
 public sealed class Occluder : MonoBehaviour
 {
@@ -28,22 +28,27 @@ public sealed class Occluder : MonoBehaviour
     /// <summary>씬에 있는 모든 Occluder. OccluderDetector가 검사 대상으로 읽는다</summary>
     public static IReadOnlyList<Occluder> All => all;
 
-    /// <summary>판정에 쓸 월드 공간 범위</summary>
-    public Bounds Bounds => targetRenderer.bounds;
-
     // 컴포넌트를 꺼둔 채 지내므로 등록은 OnEnable이 아니라 오브젝트 수명(Awake/OnDestroy)에 묶는다
     private void Awake()
     {
         targetRenderer = GetComponentInChildren<Renderer>();
-        originalMaterial = targetRenderer.sharedMaterial;
-        targetColliders = GetComponentsInChildren<Collider>();
+        enabled = false;
+        if (targetRenderer == null)
+        {
+#if UNITY_EDITOR
+            Debug.LogWarning($"[Occluder] 렌더러가 없어 가림 판정에서 제외됩니다: {name}", this);
+#endif
+            return;
+        }
 
+        originalMaterial = targetRenderer.sharedMaterial;
+        targetColliders = GetComponentsInChildren<Collider>(true);
+#if UNITY_EDITOR
         if (targetColliders.Length == 0)
         {
             Debug.LogWarning($"[Occluder] 콜라이더가 없어 가림 판정에서 제외됩니다: {name}", this);
         }
-
-        enabled = false;
+#endif
         all.Add(this);
     }
 
@@ -99,17 +104,47 @@ public sealed class Occluder : MonoBehaviour
         enabled = true;
     }
 
-    /// <summary>레이가 이 물체의 콜라이더 중 하나라도 맞히는지. 콜라이더가 없으면 항상 false</summary>
-    public bool Blocks(Ray ray, float maxDistance)
+    internal bool TryGetBounds(out Bounds bounds)
     {
-        for (int i = 0; i < targetColliders.Length; i++)
+        bounds = default;
+        bool hasBounds = false;
+        foreach (Collider collider in targetColliders)
         {
-            if (targetColliders[i].Raycast(ray, out _, maxDistance))
+            if (!IsActiveCollider(collider))
+            {
+                continue;
+            }
+
+            if (hasBounds)
+            {
+                bounds.Encapsulate(collider.bounds);
+            }
+            else
+            {
+                bounds = collider.bounds;
+                hasBounds = true;
+            }
+        }
+        return hasBounds;
+    }
+
+    internal bool IntersectsFrustum(OccluderGeometry geometry, Plane[] planes, Vector3[] corners)
+    {
+        foreach (Collider collider in targetColliders)
+        {
+            if (IsActiveCollider(collider)
+                && (targetColliders.Length == 1 || GeometryUtility.TestPlanesAABB(planes, collider.bounds))
+                && geometry.Intersects(collider, planes, corners))
             {
                 return true;
             }
         }
         return false;
+    }
+
+    private static bool IsActiveCollider(Collider collider)
+    {
+        return collider != null && collider.enabled && collider.gameObject.activeInHierarchy;
     }
 
     // PropertyBlock이 남아 있으면 SRP Batcher에서 빠지므로 반드시 비운다
