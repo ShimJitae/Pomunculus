@@ -5,7 +5,7 @@ using UnityEngine;
 /// 카메라와 플레이어 사이를 가릴 수 있는 장애물. OccluderDetector가 가린다고 알려주면
 /// 투명 머티리얼로 바꾼 뒤 알파를 서서히 낮추고, 벗어나면 다시 올려 원본 머티리얼로 되돌린다.
 /// 평소에는 꺼져 있고 페이드하는 동안만 Update가 돈다.
-/// 콜라이더들을 감싼 AABB로 후보를 고르고, 각 콜라이더 형상과 절두체의 교차를 확인한다.
+/// 활성 콜라이더들을 감싼 월드 AABB를 감지기에 제공한다.
 /// </summary>
 public sealed class Occluder : MonoBehaviour
 {
@@ -18,7 +18,7 @@ public sealed class Occluder : MonoBehaviour
     private static MaterialPropertyBlock block;
 
     private Renderer targetRenderer;
-    private Collider[] targetColliders;   // 정밀 판정에 쓰는 콜라이더들 (계단처럼 칸마다 박스가 붙은 경우 포함)
+    private Collider[] targetColliders;
     private Material originalMaterial;
     private Material fadeMaterial;   // 반투명 상태일 때만 값이 있다
     private Color baseColor;         // fadeMaterial의 색. 알파만 바꿔 쓴다
@@ -126,20 +126,6 @@ public sealed class Occluder : MonoBehaviour
             }
         }
         return hasBounds;
-    }
-
-    internal bool IntersectsFrustum(OccluderGeometry geometry, Plane[] planes, Vector3[] corners)
-    {
-        foreach (Collider collider in targetColliders)
-        {
-            if (IsActiveCollider(collider)
-                && (targetColliders.Length == 1 || GeometryUtility.TestPlanesAABB(planes, collider.bounds))
-                && geometry.Intersects(collider, planes, corners))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static bool IsActiveCollider(Collider collider)

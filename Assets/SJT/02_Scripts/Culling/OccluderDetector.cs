@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 로컬 플레이어 주변 화면 사각형을 기준으로 장애물의 가림 여부를 2단계로 판정한다. 씬에 하나 배치한다.
-/// 장애물 AABB로 후보를 고르고, 절두체 안에 후보의 콜라이더 형상이 들어오는지 확인한다.
+/// 로컬 플레이어 앞의 절두체와 장애물 AABB가 교차하고 AABB 중심이 플레이어보다 가까우면 가림으로 판정한다.
 /// </summary>
 public sealed class OccluderDetector : MonoBehaviour
 {
@@ -13,11 +12,9 @@ public sealed class OccluderDetector : MonoBehaviour
     [SerializeField] private Material fadeMaterial;
     [Tooltip("플레이어 주변 화면 사각형의 반 크기. 화면 높이 대비 비율 (0.12 = 12%)")]
     [SerializeField] private float halfSize = 0.12f;
-    [SerializeField, HideInInspector] private OccluderMeshData[] bakedMeshes = System.Array.Empty<OccluderMeshData>();
 
     private readonly Plane[] planes = new Plane[6];
     private readonly Vector3[] corners = new Vector3[8];
-    private readonly OccluderGeometry geometry = new();
     private Camera cam;
     private bool wasDetecting;
 
@@ -36,19 +33,11 @@ public sealed class OccluderDetector : MonoBehaviour
     private void Start()
     {
         cam = Camera.main;
-        foreach (OccluderMeshData mesh in bakedMeshes)
-        {
-            geometry.AddMeshData(mesh);
-        }
     }
-
-#if UNITY_EDITOR
-    internal void SetBakedMeshes(OccluderMeshData[] meshes) => bakedMeshes = meshes;
-#endif
 
     private void Update()
     {
-        if (cam == null || localTarget == null || !BuildFrustum(localTarget.CenterPosition))
+        if (cam == null || localTarget == null || !BuildFrustum(localTarget.CenterPosition, out float playerDepth))
         {
             // 검사할 시야 영역이 사라지면 반투명했던 장애물을 되돌린다.
             if (wasDetecting)
@@ -67,16 +56,17 @@ public sealed class OccluderDetector : MonoBehaviour
             bool hit = occluder.gameObject.activeInHierarchy
                     && occluder.TryGetBounds(out Bounds bounds)
                     && GeometryUtility.TestPlanesAABB(planes, bounds)
-                    && occluder.IntersectsFrustum(geometry, planes, corners);
+                    && cam.WorldToViewportPoint(bounds.center).z < playerDepth;
             occluder.SetOccluding(hit, fadeMaterial);
         }
     }
 
-    private bool BuildFrustum(Vector3 playerCenter)
+    private bool BuildFrustum(Vector3 playerCenter, out float playerDepth)
     {
         Vector3 viewport = cam.WorldToViewportPoint(playerCenter);
+        playerDepth = viewport.z;
         float near = cam.nearClipPlane;
-        float far = Mathf.Min(viewport.z, cam.farClipPlane);
+        float far = Mathf.Min(playerDepth, cam.farClipPlane);
         if (far <= near || halfSize <= 0f)
         {
             return false;

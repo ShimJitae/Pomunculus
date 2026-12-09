@@ -11,10 +11,10 @@
 <!-- harness:status:end -->
 - Claude Code 겸용 레이어를 이 프로젝트에만 추가했다(UnityHarness 원본 미반영). `CLAUDE.md`, `.claude/`, `scripts/ai/sync-claude.ps1`이 해당하며 Codex 파일은 바꾸지 않았다. 스킬·역할은 Codex 원본을 고친 뒤 `sync-claude.ps1`로 다시 생성한다.
 
-## 절두체 기반 장애물 가림 — 2026-12-08
+## 절두체 기반 장애물 가림 — 2026-12-09
 
-- 레이 격자를 절두체·AABB·콜라이더 형상 교차로 바꿨다. Editor와 플레이어 조건의 C# 컴파일, EditMode 형상 및 비가독 메시 데이터 검사 12건을 통과했다.
-- 실제 플레이 화면·빌드·성능 비교 상태는 [교체 기록](plans/2026-12-08-occluder-frustum-intersection.md)을 참고한다.
+- 장애물별 합산 AABB의 절두체 교차와 중심 깊이로 페이드 여부를 판정한다. 기존 형상별 교차와 메시 베이크는 제거했다. 현재 판정은 [프로젝트 구성](PROJECT.md#world_purepoly-원형-월드-맵)을 참고한다.
+- 최종 Unity Editor 컴파일을 통과했다. 관련 기존 EditMode 테스트가 없으며 실제 플레이 화면의 페이드와 원본 머티리얼 복귀는 미확인이다. 이전 방식의 검증 결과는 [교체 기록](plans/2026-12-08-occluder-frustum-intersection.md)에 남아 있다.
 
 ## FildOb 지역 구분자·공백 보정 — 2026-11-24
 
